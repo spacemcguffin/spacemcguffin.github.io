@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en" data-theme="dark" id="top">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Notes — lewis.lc</title>
+    <script>
+      // Restore the saved theme before the page is painted.
+      try {
+        const savedTheme = localStorage.getItem('notes-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        // Keep the default dark theme if storage is unavailable.
+      }
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+    <style>
+      /* Theme colours */
+      :root {
+        color-scheme: light;
+        --bg: #faf5f8;
+        --page-gradient: radial-gradient(ellipse at 0% 0%, #f6cfc1 0%, transparent 55%), radial-gradient(ellipse at 100% 85%, #efc9dd 0%, transparent 58%), linear-gradient(155deg, #fff6f0, #faf5f8);
+        --text: #352632;
+        --muted: #796474;
+        --line: #d4a5be;
+        --accent: #a04c79;
+        --surface: #fff8fa;
+        --logo: #a04c79;
+        --link: #a04c79;
+        --coral: #b45b43;
+        --rose: #ad526b;
+      }
+
+      html[data-theme=dark] {
+        color-scheme: dark;
+        --bg: #19151f;
+        --page-gradient: linear-gradient(155deg, #382138 0%, #19151f 52%, #292039 100%);
+        --text: #f3e6ef;
+        --muted: #c0a9bc;
+        --line: #80516e;
+        --accent: #efa2c6;
+        --surface: #251c2b;
+        --logo: #a04c79;
+        --link: #efa2c6;
+        --coral: #f4ad8b;
+        --rose: #f49aa9;
+      }
+
+      /* Base styles */
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: var(--rose) var(--bg);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        background-image: var(--page-gradient);
+        background-attachment: fixed;
+        color: var(--text);
+        font: 14px/1.75 Inter,Arial,sans-serif;
+      }
+
+      a {
+        color: var(--link);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: border-color .22s ease, color .22s ease;
+      }
+
+      a:hover {
+        text-decoration: none;
+        border-bottom-color: currentColor;
+      }
+
+      .shell {
+        width: min(100% - 40px,600px);
+        margin: auto;
+      }
+
+      /* Site header and navigation */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        height: 58px;
+        width: min(100% - 40px,1000px);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        letter-spacing: -.03em;
+        font-size: 15px;
+        color: var(--text);
+      }
+
+      .brand,
+      .brand:hover,
+      .brand:active,
+      .brand:focus {
+        border-bottom-color: transparent;
+        text-decoration: none;
+      }
+
+      .logo {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        background: var(--logo);
+        color: white;
+        border-radius: 50%;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      nav {
+        margin-left: auto;
+        display: flex;
+        gap: 16px;
+        font-size: 12px;
+      }
+
+      nav a {
+        color: var(--muted);
+      }
+
+      button {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: var(--surface);
+        color: var(--accent);
+      }
+
+      svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .sun {
+        display: none;
+      }
+
+      [data-theme=dark] .sun {
+        display: block;
+      }
+
+      [data-theme=dark] .moon {
+        display: none;
+      }
+
+      /* Page heading */
+      main {
+        padding-top: 24px;
+      }
+
+      h1 {
+        font-family: Fraunces, Georgia, serif;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: -.025em;
+        line-height: 1.2;
+        margin: 0 0 10px;
+        padding-bottom: 10px;
+        position: relative;
+      }
+
+      h1::after {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+      }
+
+      /* Year navigation */
+      .years {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin: 0 0 30px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .years a {
+        padding: 4px 2px 8px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        border-bottom: 2px solid transparent;
+      }
+
+      .years a:hover,
+      .years a[aria-current="true"] {
+        color: var(--coral);
+        border-bottom-color: currentColor;
+      }
+
+      /* Selection and archive transitions */
+      ::selection {
+        background: #eaa0bd;
+        color: #352632;
+      }
+
+      html[data-theme=dark] .month::before {
+        box-shadow: 0 0 12px color-mix(in srgb, var(--marker) 48%, transparent);
+      }
+
+      .timeline.entering {
+        animation: year-fade .28s ease both;
+      }
+
+      @keyframes year-fade {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .timeline.entering {
+          animation: none;
+        }
+
+        a {
+          transition: none;
+        }
+      }
+
+      /* Timeline and entries */
+      .timeline[hidden] {
+        display: none;
+      }
+
+      .timeline {
+        --timeline-x: 94px;
+        --timeline-indent: 118px;
+        position: relative;
+      }
+
+      .timeline section {
+        position: relative;
+        padding-bottom: 30px;
+      }
+
+      .timeline section:nth-of-type(odd) {
+        --marker: var(--coral);
+        --next-marker: var(--rose);
+      }
+
+      .timeline section:nth-of-type(even) {
+        --marker: var(--rose);
+        --next-marker: var(--coral);
+      }
+
+      .timeline section::before {
+        content: "";
+        position: absolute;
+        left: var(--timeline-x);
+        transform: translateX(-50%);
+        top: 14px;
+        bottom: -14px;
+        width: 2px;
+        background: linear-gradient(to bottom, var(--marker) 25%, var(--next-marker));
+      }
+
+      .timeline section:last-of-type::before {
+        bottom: 30px;
+        border-radius: 2px;
+      }
+
+      .month {
+        position: relative;
+        color: var(--marker);
+        font-family: Fraunces, Georgia, serif;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -.025em;
+        line-height: 1.3;
+        margin: 0 0 16px;
+        padding-left: var(--timeline-indent);
+      }
+
+      .month::before,
+      .note::before {
+        content: "";
+        position: absolute;
+        left: var(--timeline-x);
+        transform: translateX(-50%);
+        border-radius: 50%;
+        background: var(--marker);
+      }
+
+      .month::before {
+        top: 7px;
+        width: 15px;
+        height: 15px;
+      }
+
+      .note {
+        scroll-margin-top: 120px;
+        position: relative;
+        display: grid;
+        grid-template-columns: 74px minmax(0, 1fr);
+        gap: 44px;
+        align-items: start;
+        padding: 16px 0 22px;
+      }
+
+      .note::before {
+        top: 24px;
+        width: 9px;
+        height: 9px;
+      }
+
+      .note time {
+        text-align: right;
+        padding-top: 1px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.65;
+        font-variant-numeric: tabular-nums;
+      }
+
+      time strong {
+        display: block;
+        font-weight: 600;
+      }
+
+      time span {
+        font-size: 11px;
+      }
+
+      .note p {
+        font-family: Inter, Arial, sans-serif;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .note img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .note p + p {
+        margin-top: 8px;
+      }
+
+      /* Footer */
+      footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 22px 0 40px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      h1::after,
+      footer::before {
+        content: "";
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--coral), var(--rose), transparent);
+        opacity: .6;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .top:hover {
+        font-weight: 700;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      /* Mobile layout */
+      @media (max-width: 520px) {
+        .shell {
+          width: calc(100% - 32px);
+        }
+
+        header .nav {
+          height: auto;
+          min-height: 58px;
+          padding: 10px 0;
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 8px 12px;
+        }
+
+        header nav {
+          grid-row: 2;
+          grid-column: 1 / -1;
+          margin: 0;
+          flex-wrap: wrap;
+          gap: 8px 16px;
+        }
+
+        #theme {
+          grid-row: 1;
+          grid-column: 2;
+        }
+
+        main {
+          padding-top: 20px;
+        }
+
+        .timeline {
+          --timeline-x: 7px;
+          --timeline-indent: 30px;
+        }
+
+        .note {
+          display: block;
+          padding: 12px 0 20px var(--timeline-indent);
+        }
+
+        .note time {
+          display: flex;
+          gap: 8px;
+          align-items: baseline;
+          text-align: left;
+          margin-bottom: 5px;
+        }
+
+        .note::before {
+          top: 19px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell nav">
+        <a class="brand" href="https://lewis.lc/">
+          <span class="logo" aria-hidden="true">LC</span>
+          <span>lewis.lc</span>
+        </a>
+        <nav aria-label="Navigation">
+          <a href="https://lewis.lc/">Home</a>
+          <a href="https://lewis.lc/diary/">Diary</a>
+          <a href="https://lewis.lc/myspace/">MySpace</a>
+          <a href="https://lewis.lc/livejournal/">LiveJournal</a>
+        </nav>
+        <button id="theme" type="button" aria-label="Switch to light mode">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>
+          </svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main class="shell">
+      <h1>Notes</h1>
+      <div class="years" aria-label="Archive years"></div>
+      <!-- GENERATED TIMELINE -->
+      <footer>
+        <a class="top" href="#top">
+          Back to top
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 15 6-6 6 6"/>
+          </svg>
+        </a>
+      </footer>
+    </main>
+    <script>
+      const root = document.documentElement;
+      const themeButton = document.getElementById('theme');
+
+      function syncThemeButton() {
+        const label = 'Switch to ' + (root.dataset.theme === 'dark' ? 'light' : 'dark') + ' mode';
+        themeButton.setAttribute('aria-label', label);
+        themeButton.title = label;
+      }
+
+      syncThemeButton();
+
+      // Generate year links from the available timeline sections.
+      const archives = Array.from(document.querySelectorAll('.timeline[data-year]'));
+      const years = document.querySelector('.years');
+      const availableYears = [...new Set(archives.map(archive => archive.dataset.year))].sort((a, b) => Number(b) - Number(a));
+
+      function showYear(year) {
+        if (!availableYears.includes(year)) {
+          year = availableYears[0];
+        }
+        archives.forEach(archive => {
+          const visible = archive.dataset.year === year;
+          const wasHidden = archive.hidden;
+          archive.hidden = !visible;
+          if (visible && wasHidden) {
+            archive.classList.remove('entering');
+            void archive.offsetWidth;
+            archive.classList.add('entering');
+          }
+        });
+        years.querySelectorAll('a').forEach(link => {
+          if (link.dataset.year === year) {
+            link.setAttribute('aria-current', 'true');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      availableYears.forEach(year => {
+        const link = document.createElement('a');
+        link.href = '#year-' + year;
+        link.dataset.year = year;
+        link.textContent = year;
+        years.append(link);
+      });
+
+      function syncYear() {
+        showYear(location.hash.replace(/^#year-/, ''));
+      }
+
+      window.addEventListener('hashchange', () => {
+        if (location.hash.startsWith('#year-')) {
+          syncYear();
+        }
+      });
+      syncYear();
+
+      themeButton.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem('notes-theme', root.dataset.theme);
+        } catch (error) {
+          // The theme still works if storage is unavailable.
+        }
+        syncThemeButton();
+      });
+    </script>
+  </body>
+</html>
