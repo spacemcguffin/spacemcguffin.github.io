@@ -10,7 +10,10 @@
         color-scheme: dark;
         --bg: #21172b;
         --surface: #25192d;
-        --page-gradient: radial-gradient(ellipse at 5% 10%, #42243d 0%, transparent 55%), linear-gradient(140deg, #24182d, #1e1729 60%, #291b35);
+        --page-gradient: radial-gradient(ellipse at 8% 0%, #64364d88 0%, transparent 58%),
+                         radial-gradient(ellipse at 96% 100%, #50305f99 0%, transparent 60%),
+                         radial-gradient(ellipse at 100% 12%, #38294e88 0%, transparent 55%),
+                         linear-gradient(145deg, #342238 0%, #201827 48%, #291d39 100%);
         --text: #f3e6ef;
         --muted: #c0a9bc;
         --line: #80516e;
@@ -27,7 +30,7 @@
         font: 14px/1.75 Inter, Arial, sans-serif;
         background-color: var(--bg);
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E"), var(--page-gradient);
-        background-repeat: repeat, no-repeat; background-attachment: fixed;
+        background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat; background-attachment: fixed;
       }
       ::selection { background: #eaa0bd; color: #352632; }
       a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .22s, color .22s; }
