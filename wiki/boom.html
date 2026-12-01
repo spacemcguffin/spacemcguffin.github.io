@@ -11,14 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&amp;display=swap" rel="stylesheet"/>
 <style>
 :root {
-    --bg: #fff;
-    --text: #202122;
-    --muted: #54595d;
-    --border: #a2a9b1;
-    --line: #c8ccd1;
-    --link: #2855b1;
-    --subtle: #f8f9fa;
-    --head: #eaecf0;
+    --bg: #fff9fc;
+    --text: #392b39;
+    --muted: #786477;
+    --border: #d9b7ce;
+    --line: #ead3e1;
+    --link: #883e76;
+    --subtle: #f9eaf3;
+    --head: #f4dce9;
     --article-width: 960px;
 }
 * {
@@ -493,6 +493,41 @@ blockquote {
     letter-spacing: 0;
     pointer-events: none;
 }
+
+
+/* Vice City Light — shared archive aesthetic */
+
+html { scrollbar-width: thin; scrollbar-color: #c795b5 #fff1f7; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #fff1f7; }
+::-webkit-scrollbar-thumb { background: #c795b5; border: 2px solid #fff1f7; border-radius: 10px; }
+body { min-height: 100vh; background: radial-gradient(ellipse at 95% 0%, #ffe4d9 0%, transparent 42%), radial-gradient(ellipse at 0% 20%, #f4e2f8 0%, transparent 50%), linear-gradient(150deg, #fff6fa, #fffafd 65%, #fdf1f6); background-attachment: fixed; }
+header { background: rgba(255,249,252,.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+header::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg,#a95a9e,#e49ab7,#f6c3a3,#b7a4d7); }
+.mark { background: linear-gradient(145deg,#a55791,#75406e); box-shadow: 0 3px 10px #a5579125; }
+.brand strong { color: var(--link); }
+.header-links a:hover { color: var(--link); text-decoration: none; }
+h1 { color: #713663; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg,#b86a9e,#edb3bd,#f5d2b9,transparent) 1; }
+h2 { color: #713663; }
+.archive-card { transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.archive-card-title, .archive-card:hover .archive-card-title { color: var(--link); }
+.archive-card:hover, .archive-card:focus-visible { background: #fff8fc; border-color: #e5c6d9; box-shadow: 0 4px 16px #7136630d; }
+.archive-card:hover img { filter: none; }
+.archive-duration { background: rgba(48,25,47,.88); }
+.menu-toggle { background: #fff5fa; color: var(--link); border-color: var(--border); border-radius: 8px; }
+@media (max-width:760px) { .header-links { background: #fff9fc; border-radius: 10px; box-shadow: 0 5px 18px #71366315; } }
+@media print { body { background: white; } }
+
+/* Profile and contents */
+.infobox { background: #fff9fc; border: 1px solid var(--line); border-radius: 12px; padding: 6px; overflow: hidden; box-shadow: 0 4px 16px #7136630d; }
+.infobox-title { background: linear-gradient(110deg,#f1d8e9,#fbe4dc); color: #713663; border-radius: 7px; }
+.infobox-image { border-radius: 7px; margin-top: 5px; }
+.sidebar { background: #fff9fcaa; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.side-title { color: #713663; }
+.toc a { border-radius: 5px; padding: 5px 7px; }
+.toc a:hover, .toc a.active { background: #f4e2ee; text-decoration: none; }
+.toc .child { padding-left: 18px; }
+@media (prefers-reduced-motion:reduce) { .archive-card { transition: none; } }
 
 </style>
 </head>
