@@ -629,6 +629,34 @@ main.shell { width:min(100% - 40px,760px); }
 .sunset { max-width:600px; }
 @media(max-width:520px){ main.shell { width:calc(100% - 32px); } .timeline .note { grid-template-columns:minmax(0,1fr); gap:18px; padding:20px; min-height:200px; } .timeline .note time { flex-direction:row; justify-self:start; align-items:baseline; gap:7px; padding:8px 12px; } .timeline .note time strong { font-size:26px; } .timeline .note time .date-clock { width:auto; margin:0 0 0 4px; padding:0 0 0 10px; border-top:0; border-left:1px solid #35223530; } .timeline .note > div { grid-column:1; grid-row:2; padding:0; border:0; } .timeline .note p { font-size:15px; } }
 
+
+/* Modern journal reader */
+header .nav { width:min(100% - 40px,1000px); }
+.year-select { border-radius:999px; flex-shrink:0; padding:6px 12px; }
+main.shell { width:min(100% - 112px,800px); padding-top:clamp(32px,7vh,85px); position:relative; }
+.timeline .note, .timeline .note:hover { display:block; padding:clamp(22px,4vw,40px); min-height:180px; border-radius:22px; background:linear-gradient(145deg,#34243a,#251c2b 75%) padding-box,linear-gradient(135deg,var(--coral),#80516e 50%,var(--rose)) border-box; box-shadow:0 14px 36px #100b1740; }
+.timeline .note > div { padding:0; border:0; width:100%; }
+.timeline .note .post-heading { display:flex; align-items:center; gap:22px; margin:0 0 24px; min-width:0; }
+.timeline .note time { display:flex; flex-direction:column; flex:0 0 auto; gap:2px; align-items:center; padding:0 18px 0 0; border-radius:0; background:none; box-shadow:none; color:var(--rose); border-right:1px solid var(--line); }
+.timeline .note time strong { font:600 42px/1.1 Fraunces,Georgia,serif; color:var(--rose); }
+.timeline .note time .date-month { font:600 12px/1.5 Inter,sans-serif; letter-spacing:.09em; text-transform:none; }
+.timeline .note time .date-clock { display:none; }
+.timeline .note .post-title { font:600 clamp(22px,3.5vw,34px)/1.2 Fraunces,Georgia,serif; letter-spacing:-.025em; margin:0; overflow-wrap:anywhere; }
+.timeline .note .post-heading:not(:has(.post-title)) time { border:0; padding:0; }
+.timeline .note p { font-size:16px; line-height:1.75; }
+.timeline .note img { max-width:100%; height:auto; border-radius:12px; }
+.reader-controls { justify-content:center; margin:24px 0 8px; }
+.reader-controls button { position:absolute; top:var(--arrow-y,140px); width:40px; height:40px; padding:0; justify-content:center; border-radius:50%; background:#a04c792b; }
+.reader-controls button svg { width:22px; height:22px; }
+.reader-controls .newer { left:-50px; } .reader-controls .older { right:-50px; }
+.reader-count { font-size:14px; color:var(--text); }
+.reader-dots { display:flex; justify-content:center; gap:8px; margin:0 0 14px; }
+.reader-dots button { width:8px; height:8px; border:0; border-radius:50%; background:var(--line); padding:0; cursor:pointer; }
+.reader-dots button[aria-current=true] { background:var(--rose); }
+.reader-dots[hidden] { display:none; }
+footer .sunset { display:none; }
+@media(max-width:700px) { header .nav { height:auto; min-height:58px; display:grid; grid-template-columns:1fr auto; padding:10px 0; gap:8px; } header nav { grid-row:2; grid-column:1/-1; margin:0; flex-wrap:wrap; } .year-select { grid-column:2; grid-row:1; } main.shell { width:calc(100% - 32px); padding-top:28px; } .reader-controls { justify-content:space-between; } .reader-controls button { position:static; } .timeline .note .post-heading { gap:14px; } .timeline .note time { padding-right:14px; } .timeline .note time strong { font-size:32px; } .timeline .note p { font-size:15px; } }
+
 </style>
   </head>
   <body>
@@ -645,10 +673,11 @@ main.shell { width:min(100% - 40px,760px); }
           <a href="https://lewis.lc/myspace/">MySpace</a>
           <a href="https://lewis.lc/livejournal/">LiveJournal</a>
         </nav>
+        <select class="year-select" aria-label="Archive year"></select>
       </div>
     </header>
     <main class="shell">
-      <div class="feed-intro"><div class="feed-heading"><h1>Notes</h1><select class="year-select" aria-label="Archive year"></select></div><p class="tagline">Little moments, passing thoughts.</p></div>
+
       <div class="timeline" data-year="2026">
         <section aria-label="November 2026">
           <h2 class="month"><span>November 2026</span></h2>
@@ -656,10 +685,10 @@ main.shell { width:min(100% - 40px,760px); }
             <time datetime="2026-11-30T23:40">
               <strong>30</strong>
               <span class="date-month">Nov</span>
-              <span class="date-clock">23:40</span>
+              
             </time>
             <div>
-              <p>Testing my new microblog!</p>
+              <h2>Testing my new microblog!</h2>
               <p>This is <strong>bold</strong> and this is <em>italic</em>.</p>
             </div>
           </article>
@@ -668,7 +697,7 @@ main.shell { width:min(100% - 40px,760px); }
             <time datetime="2026-11-29T22:14">
               <strong>29</strong>
               <span class="date-month">Nov</span>
-              <span class="date-clock">22:14</span>
+              
             </time>
             <div>
               <p>Finally got the diary calendar working on the site. Feels good to see it all come together.</p>
@@ -679,7 +708,7 @@ main.shell { width:min(100% - 40px,760px); }
             <time datetime="2026-11-28T18:47">
               <strong>28</strong>
               <span class="date-month">Nov</span>
-              <span class="date-clock">18:47</span>
+              
             </time>
             <div>
               <p>Absolutely exhausted. Work, people, everything. Long nap, strong coffee and the new Evanescence album on repeat.</p>
@@ -690,7 +719,7 @@ main.shell { width:min(100% - 40px,760px); }
             <time datetime="2026-11-26T21:03">
               <strong>26</strong>
               <span class="date-month">Nov</span>
-              <span class="date-clock">21:03</span>
+              
             </time>
             <div>
               <p>Watching more of <em>The Unmade Season</em> tonight. Still impressed at how good it is, AI or not.</p>
@@ -704,7 +733,7 @@ main.shell { width:min(100% - 40px,760px); }
             <time datetime="2026-10-29T21:15">
               <strong>29</strong>
               <span class="date-month">Oct</span>
-              <span class="date-clock">21:15</span>
+              
             </time>
             <div>
               <p>The best part of this time of year is getting home, putting the lamps on and having nowhere else to be.</p>
@@ -715,7 +744,7 @@ main.shell { width:min(100% - 40px,760px); }
             <time datetime="2026-10-17T13:42">
               <strong>17</strong>
               <span class="date-month">Oct</span>
-              <span class="date-clock">13:42</span>
+              
             </time>
             <div>
               <p>A little coffee break turned into an hour of browsing old websites.</p>
@@ -731,7 +760,7 @@ main.shell { width:min(100% - 40px,760px); }
             <time datetime="2025-11-30T23:43">
               <strong>30</strong>
               <span class="date-month">Nov</span>
-              <span class="date-clock">23:43</span>
+              
             </time>
             <div>
               <p>Wibbly wobble.</p>
@@ -747,7 +776,7 @@ main.shell { width:min(100% - 40px,760px); }
             <time datetime="1993-02-16T17:00">
               <strong>16</strong>
               <span class="date-month">Feb</span>
-              <span class="date-clock">17:00</span>
+              
             </time>
             <div>
               <p>I have just been born. This feels like a mistake.</p>
@@ -756,7 +785,7 @@ main.shell { width:min(100% - 40px,760px); }
 
         </section>
       </div>
-<div class="reader-controls" hidden aria-label="Post navigation"><button type="button" class="newer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Newer</button><span class="reader-count" role="status" aria-live="polite"></span><button type="button" class="older">Older<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><p class="reader-hint" hidden>Swipe or use the arrow keys</p>
+<div class="reader-controls" hidden aria-label="Post navigation"><button type="button" class="newer" aria-label="Newer post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span class="reader-count" role="status" aria-live="polite"></span><button type="button" class="older" aria-label="Older post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><div class="reader-dots" hidden aria-label="Post pagination"></div><p class="reader-hint" hidden>Swipe or use the arrow keys</p>
       <footer>
         <img class="sunset" src="sunset.png" alt="" width="960" height="269">
         <a class="top" href="#top">
@@ -774,7 +803,15 @@ const availableYears = [...new Set(archives.map(a=>a.dataset.year))].sort((a,b)=
 availableYears.forEach(year=>picker.add(new Option(year,year)));
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 document.querySelectorAll('.month span').forEach(el=>el.textContent=el.textContent.replace(/\s+\d{4}$/, ''));
-document.querySelectorAll('.note time').forEach(el=>{ const m=el.getAttribute('datetime').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/); if(m) { const day=document.createElement('strong'); day.textContent=Number(m[3]); const month=document.createElement('span'); month.className='date-month'; month.textContent=months[Number(m[2])-1].slice(0,3); const clock=document.createElement('span'); clock.className='date-clock'; clock.textContent=m[4]; el.replaceChildren(day,month,clock); } });
+document.querySelectorAll('.note').forEach(post=>{
+ const time=post.querySelector('time'), body=post.querySelector(':scope > div');
+ if(!time||!body)return;
+ const m=time.dateTime.match(/^(\d{4})-(\d{2})-(\d{2})/);
+ if(m){const day=document.createElement('strong');day.textContent=Number(m[3]);const month=document.createElement('span');month.className='date-month';month.textContent=months[Number(m[2])-1].slice(0,3);time.replaceChildren(day,month);}
+ const heading=document.createElement('div');heading.className='post-heading';post.prepend(heading);heading.append(time);
+ const source=body.firstElementChild;
+ if(source&&/^H[1-6]$/.test(source.tagName)){const title=document.createElement('h2');title.className='post-title';title.append(...source.childNodes);heading.append(title);source.remove();}
+});
 function syncYear(){const requested=location.hash.replace(/^#year-/,'');const year=availableYears.includes(requested)?requested:availableYears[0];picker.value=year||'';archives.forEach(a=>{const visible=a.dataset.year===year; if(visible&&a.hidden){a.classList.remove('entering');void a.offsetWidth;a.classList.add('entering');}a.hidden=!visible;});}
 picker.addEventListener('change',()=>{location.hash='year-'+picker.value;});
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#year-'))syncYear();});
@@ -784,6 +821,8 @@ const controls=document.querySelector('.reader-controls');
 const hint=document.querySelector('.reader-hint');
 const newer=controls.querySelector('.newer'), older=controls.querySelector('.older');
 const count=controls.querySelector('.reader-count');
+const dots=document.querySelector('.reader-dots');
+const observer=new ResizeObserver(()=>{const p=posts[position];if(p&&!p.hidden){const main=document.querySelector('main');main.style.setProperty('--arrow-y',`${p.getBoundingClientRect().top-main.getBoundingClientRect().top+Math.min(p.offsetHeight/2,240)-20}px`);}});
 let posts=[], position=0, currentYear;
 function renderPost(direction=0){
   posts.forEach((post,i)=>{post.hidden=i!==position;post.classList.remove('slide-next','slide-prev');});
@@ -792,8 +831,12 @@ function renderPost(direction=0){
   newer.disabled=position===0; older.disabled=position>=posts.length-1;
   count.textContent=posts.length?`${position+1} / ${posts.length}`:'0 / 0';
   controls.hidden=!posts.length; hint.hidden=posts.length<2;
+  dots.hidden=posts.length<2; dots.replaceChildren();
+  const first=Math.max(0,Math.min(position-2,posts.length-7));
+  for(let i=first;i<Math.min(first+7,posts.length);i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Post ${i+1}`);b.setAttribute('aria-current',String(i===position));b.addEventListener('click',()=>movePost(i-position));dots.append(b);}
+  observer.disconnect();if(post)observer.observe(post);
 }
-function movePost(delta){const next=position+delta;if(next<0||next>=posts.length)return;position=next;renderPost(delta);}
+function movePost(delta){const next=position+delta;if(next<0||next>=posts.length)return;position=next;renderPost(delta);if(window.scrollY>0)window.scrollTo({top:0,behavior:"instant"});}
 function resetReader(){
  const year=picker.value;if(year===currentYear)return;currentYear=year;
  const archive=archives.find(a=>a.dataset.year===year);
