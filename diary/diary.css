@@ -450,18 +450,19 @@ strong {
     }
 
     .release-nav a {
-    padding: 13px 14px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
-    font-size: .82rem;
-    font-weight: 500;
-    transition: background .2s ease, transform .2s ease;
-    text-align: center;
+      padding: 12px 16px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--text) 7%, var(--page));
+      font-size: .88rem;
+      font-weight: 600;
+      transition: background .2s ease;
+      text-align: center;
     }
 
     .release-nav a:last-child { text-align: center; }
-    .release-nav a:hover { background: var(--surface-2); transform: translateY(-2px); }
+    .release-nav a:hover { background: color-mix(in srgb, var(--text) 13%, var(--page)); }
 
 
 
@@ -472,17 +473,18 @@ strong {
     }
 
     .release-nav1 a {
-    padding: 13px 14px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
-    font-size: .82rem;
-    font-weight: 500;
-    transition: background .2s ease, transform .2s ease;
-    text-align: center;
+      padding: 12px 16px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--text) 7%, var(--page));
+      font-size: .88rem;
+      font-weight: 600;
+      transition: background .2s ease;
+      text-align: center;
     }
 
-    .release-nav1 a:hover { background: var(--surface-2); transform: translateY(-2px); }
+    .release-nav1 a:hover { background: color-mix(in srgb, var(--text) 13%, var(--page)); }
 
 
 
@@ -1813,3 +1815,9 @@ html:not([data-theme="dark"]) .theme-star {
     flex: 0 0 16px;
     margin: 0;
 }
+
+/* Soft pill navigation: keep years side by side on mobile. */
+.release-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.release-nav1 { margin-top: 8px; }
+.release-nav1 a { display: flex; align-items: center; justify-content: center; }
+.release-nav a:focus-visible, .release-nav1 a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
