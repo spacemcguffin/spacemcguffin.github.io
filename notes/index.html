@@ -553,7 +553,9 @@
       .feed-intro { border-bottom:1px solid #b96b90; margin-bottom:30px; }
       .year-select { font:inherit; color:var(--text); background:var(--surface); border:1px solid #a45c82; border-radius:8px; padding:7px 12px; cursor:pointer; }
       .timeline section { padding:0 0 22px; }
-      .month { padding:0; margin:0 0 10px; font:700 14px/1.5 Inter,Arial,sans-serif; text-transform:uppercase; letter-spacing:.22em; }
+      .month { display:flex; align-items:center; gap:12px; padding:0; margin:0 0 3px; font:600 12px/1.5 Inter,Arial,sans-serif; text-transform:uppercase; letter-spacing:.09em; }
+      .month::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--marker),transparent); opacity:.25; }
+      .month span { flex-shrink:0; }
       .note { display:flex; flex-direction:column; gap:12px; padding:16px 0 22px; border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent); }
       .note > div { order:0; width:100%; }
       .note time { order:1; display:block; margin:0; font-size:12px; color:var(--muted); }
