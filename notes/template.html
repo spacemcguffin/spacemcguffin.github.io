@@ -1,39 +1,13 @@
 <!doctype html>
-<html lang="en" data-theme="dark" id="top">
+<html lang="en" id="top">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Notes — lewis.lc</title>
-    <script>
-      // Restore the saved theme before the page is painted.
-      try {
-        const savedTheme = localStorage.getItem('notes-theme');
-        if (savedTheme === 'light' || savedTheme === 'dark') {
-          document.documentElement.dataset.theme = savedTheme;
-        }
-      } catch (error) {
-        // Keep the default dark theme if storage is unavailable.
-      }
-    </script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
     <style>
       /* Theme colours */
       :root {
-        color-scheme: light;
-        --bg: #faf5f8;
-        --page-gradient: radial-gradient(ellipse at 0% 0%, #f6cfc1 0%, transparent 55%), radial-gradient(ellipse at 100% 85%, #efc9dd 0%, transparent 58%), linear-gradient(155deg, #fff6f0, #faf5f8);
-        --text: #352632;
-        --muted: #796474;
-        --line: #d4a5be;
-        --accent: #a04c79;
-        --surface: #fff8fa;
-        --logo: #a04c79;
-        --link: #a04c79;
-        --coral: #b45b43;
-        --rose: #ad526b;
-      }
-
-      html[data-theme=dark] {
         color-scheme: dark;
         --bg: #19151f;
         --page-gradient: linear-gradient(155deg, #382138 0%, #19151f 52%, #292039 100%);
@@ -144,23 +118,6 @@
         color: var(--muted);
       }
 
-      button {
-        background: transparent;
-        color: var(--muted);
-        border: 1px solid var(--line);
-        border-radius: 50%;
-        width: 30px;
-        height: 30px;
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-      }
-
-      button:hover {
-        background: var(--surface);
-        color: var(--accent);
-      }
-
       svg {
         width: 16px;
         height: 16px;
@@ -169,18 +126,6 @@
         stroke-width: 1.7;
         stroke-linecap: round;
         stroke-linejoin: round;
-      }
-
-      .sun {
-        display: none;
-      }
-
-      [data-theme=dark] .sun {
-        display: block;
-      }
-
-      [data-theme=dark] .moon {
-        display: none;
       }
 
       /* Page heading */
@@ -234,7 +179,7 @@
         color: #352632;
       }
 
-      html[data-theme=dark] .month::before {
+      .month::before {
         box-shadow: 0 0 12px color-mix(in srgb, var(--marker) 48%, transparent);
       }
 
@@ -418,8 +363,7 @@
         font-weight: 700;
       }
 
-      a:focus-visible,
-      button:focus-visible {
+      a:focus-visible {
         outline: 2px solid var(--accent);
         outline-offset: 3px;
       }
@@ -435,7 +379,7 @@
           min-height: 58px;
           padding: 10px 0;
           display: grid;
-          grid-template-columns: 1fr auto;
+          grid-template-columns: 1fr;
           gap: 8px 12px;
         }
 
@@ -445,11 +389,6 @@
           margin: 0;
           flex-wrap: wrap;
           gap: 8px 16px;
-        }
-
-        #theme {
-          grid-row: 1;
-          grid-column: 2;
         }
 
         main {
@@ -505,7 +444,7 @@
         border-radius: 0 3px 3px 0;
       }
 
-      html[data-theme=dark] .reading-progress span {
+      .reading-progress span {
         box-shadow: 0 0 7px rgba(244, 154, 169, .35);
       }
 
@@ -604,15 +543,6 @@
           <a href="https://lewis.lc/myspace/">MySpace</a>
           <a href="https://lewis.lc/livejournal/">LiveJournal</a>
         </nav>
-        <button id="theme" type="button" aria-label="Switch to light mode">
-          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>
-          </svg>
-          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/>
-          </svg>
-        </button>
       </div>
       <div class="reading-progress" aria-hidden="true"><span></span></div>
     </header>
@@ -630,17 +560,6 @@
       </footer>
     </main>
     <script>
-      const root = document.documentElement;
-      const themeButton = document.getElementById('theme');
-
-      function syncThemeButton() {
-        const label = 'Switch to ' + (root.dataset.theme === 'dark' ? 'light' : 'dark') + ' mode';
-        themeButton.setAttribute('aria-label', label);
-        themeButton.title = label;
-      }
-
-      syncThemeButton();
-
       // Generate year links from the available timeline sections.
       const archives = Array.from(document.querySelectorAll('.timeline[data-year]'));
       const years = document.querySelector('.years');
@@ -705,15 +624,6 @@
       });
       syncYear();
 
-      themeButton.addEventListener('click', () => {
-        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        try {
-          localStorage.setItem('notes-theme', root.dataset.theme);
-        } catch (error) {
-          // The theme still works if storage is unavailable.
-        }
-        syncThemeButton();
-      });
     </script>
   </body>
 </html>
