@@ -364,54 +364,12 @@ html[data-theme="dark"] {
 }
 </style>
 
+  <script src="/diary/includes/shared.js" defer></script>
 </head>
 <body>
   <div class="top-strip">This page is currently being updated.</div>
 
-  <header class="site-header">
-    <div class="nav-shell">
-      <a class="brand" href="#" aria-label="home">
-        <span class="brand-block">LEWIS<br>.LC</span>
-        <span class="brand-copy">2022 Diary</span>
-      </a>
-
-
-			
-      <nav class="desktop-nav" aria-label="Primary navigation">
-         <a href="/">Home</a>
-         <a href="/diary">Diary Archive</a>
-        <a href="/myspace">MySpace</a>
-        <a href="/livejournal">LiveJournal</a>
-      </nav>
-
-
-			
-
-      <div class="nav-actions">
-        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
-          <span class="theme-icon-wrap" aria-hidden="true"> 
-            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
-            </svg>
-            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24">
-              <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
-              <path class="theme-star theme-star-one" d="M18.5 3.5v3M17 5h3"></path>
-              <path class="theme-star theme-star-two" d="M20 8.7v2M19 9.7h2"></path>
-            </svg>
-          </span>
-        </button>
-        <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
-      </div>
-    </div>
-  </header>
-
-  <nav class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation">
-         <a href="/">Home</a>
-         <a href="/diary">Diary Archive</a>
-        <a href="/myspace">MySpace</a>
-        <a href="/livejournal">LiveJournal</a>
-      </nav>
+  <div id="shared-header" data-title="<span class="brand-copy">2022 Diary</span>"></div>
 
 
   <main>
@@ -845,36 +803,11 @@ html[data-theme="dark"] {
     </section>
   </main>
 
-  <footer>
-    <div class="page-shell footer-grid">
-      <div>
-        
-        <a class="brand" href="#">
-          <span class="brand-block">LEWIS<br>.LC</span>
-          <span class="brand-copy">written by<br>lewis christian</span>
-        </a>
-        
+  <div id="shared-footer">
+    <template id="footer-note">
         <p style="font-family: 'Geist Pixel', sans-serif;">a year of returns, nostalgia, announcements, and a puppy called <span style="font-size: 14px;color: var(--accent);font-family: 'Google Sans Flex', 'Inter', sans-serif;">ellie</span></p>
-      </div>
-      
-      <div>
-        <h3>Explore</h3>
-        <div class="footer-links">
-          <a href="/">Home</a>
-          <a href="/diary">Diary Archive</a>
-        </div>
-      </div>
-      
-      <div>
-        <h3>Nostalgia</h3>
-        <div class="footer-links">
-          <a href="/myspace">MySpace</a>
-          <a href="/livejournal">LiveJournal</a>
-        </div>
-      </div>
-			
-    </div>
-  </footer>
+    </template>
+  </div>
 
 
   <div
@@ -907,34 +840,7 @@ html[data-theme="dark"] {
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    const menuToggle = document.getElementById('menuToggle');
-    const mobilePanel = document.getElementById('mobilePanel');
     const toast = document.getElementById('toast');
-
-    const savedTheme = localStorage.getItem('release-theme');
-    if (savedTheme) root.dataset.theme = savedTheme;
-    updateThemeIcon();
-
-    themeToggle.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('release-theme', root.dataset.theme);
-      updateThemeIcon();
-    });
-
-    function updateThemeIcon() {
-      const darkMode = root.dataset.theme === 'dark';
-      const nextTheme = darkMode ? 'light' : 'dark';
-      themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
-      themeToggle.setAttribute('title', `Switch to ${nextTheme} mode`);
-    }
-
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mobilePanel.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.textContent = isOpen ? '×' : '☰';
-    });
 
     document.querySelectorAll('.tab-button').forEach(button => {
       button.addEventListener('click', () => {
