@@ -16,7 +16,7 @@ for file in sorted((ROOT / 'posts').rglob('*.md')):
         raise ValueError(f'{file}: missing front matter')
     date = re.fullmatch(r'\s*date:\s*["\']?(\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?)["\']?\s*', match[1])
     if not date:
-        raise ValueError(f'{file}: expected date: "YYYY-MM-DD HH:MM" or "YYYY-MM-DD"')
+        raise ValueError(f'{file}: expected date: YYYY-MM-DD (legacy timestamps also accepted)')
     value = date[1]
     dt = datetime.strptime(value, '%Y-%m-%d %H:%M' if len(value)>10 else '%Y-%m-%d')
     posts.append((dt, len(value)>10, file.name, markdown(match[2])))
@@ -31,10 +31,8 @@ for i,(year, groups) in enumerate(years.items()):
         label = f'{months[month-1]} {year}'
         lines.extend([f'        <section aria-label="{label}">',f'          <h2 class="month"><span>{label}</span></h2>'])
         for dt, timed, name, body in entries:
-            stamp = dt.isoformat(timespec='minutes') if timed else dt.date().isoformat()
-            lines.extend(['          <article class="note">',f'            <time datetime="{stamp}">',f'              <strong>{dt.day:02d}</strong>',f'              <span class="date-month">{months[month-1][:3]}</span>'])
-            if timed:
-                lines.append(f'              <span class="date-clock">{dt:%H:%M}</span>')
+            stamp = dt.date().isoformat()
+            lines.extend(['          <article class="note">',f'            <time datetime="{stamp}">',f'              <strong>{dt.day}</strong>',f'              <span class="date-month">{months[month-1][:3]}</span>'])
             lines.extend(['            </time>','            <div>',*['              '+line for line in body.strip().splitlines()],'            </div>','          </article>',''])
         lines.append('        </section>')
     lines.append('      </div>')
