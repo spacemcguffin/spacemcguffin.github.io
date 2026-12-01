@@ -499,7 +499,14 @@
         display: block;
         width: 0;
         height: 100%;
-        background: linear-gradient(90deg, var(--coral), var(--rose));
+        background: linear-gradient(90deg, var(--coral), var(--rose) 75%, var(--accent));
+        background-size: 100vw 100%;
+        background-repeat: no-repeat;
+        border-radius: 0 3px 3px 0;
+      }
+
+      html[data-theme=dark] .reading-progress span {
+        box-shadow: 0 0 7px rgba(244, 154, 169, .35);
       }
 
       .timeline section:last-of-type::before {
