@@ -29,12 +29,12 @@ for i,(year, groups) in enumerate(years.items()):
     lines.append(f'      <div class="timeline" data-year="{year}"'+(' hidden' if i else '')+'>')
     for month, entries in groups.items():
         label = f'{months[month-1]} {year}'
-        lines.extend([f'        <section aria-label="{label}">',f'          <h2 class="month">{label}</h2>'])
+        lines.extend([f'        <section aria-label="{label}">',f'          <h2 class="month"><span>{label}</span></h2>'])
         for dt, timed, name, body in entries:
             stamp = dt.isoformat(timespec='minutes') if timed else dt.date().isoformat()
-            lines.extend(['          <article class="note">',f'            <time datetime="{stamp}">',f'              <strong>{dt.day} {months[month-1][:3]}</strong>'])
+            lines.extend(['          <article class="note">',f'            <time datetime="{stamp}">',f'              <strong>{dt.day:02d}</strong>',f'              <span class="date-month">{months[month-1][:3]}</span>'])
             if timed:
-                lines.append(f'              <span>{dt:%H:%M}</span>')
+                lines.append(f'              <span class="date-clock">{dt:%H:%M}</span>')
             lines.extend(['            </time>','            <div>',*['              '+line for line in body.strip().splitlines()],'            </div>','          </article>',''])
         lines.append('        </section>')
     lines.append('      </div>')
