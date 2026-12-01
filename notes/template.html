@@ -606,6 +606,29 @@ footer { padding-top:20px; }
 .reader-hint[hidden] { display:none; }
 @media(max-width:520px){ .timeline .note { padding:16px 12px; } }
 @media(prefers-reduced-motion:reduce){ .timeline .note.slide-next,.timeline .note.slide-prev { animation:none; } }
+
+/* Journal card: retain the existing site palette and archive markup. */
+main.shell { width:min(100% - 40px,760px); }
+.timeline .note { display:grid; grid-template-columns:104px minmax(0,1fr); grid-template-rows:auto; gap:26px; align-items:start; padding:30px; min-height:230px; border:1px solid transparent !important; border-radius:18px; background:linear-gradient(145deg,#34243a,#251c2b 75%) padding-box,linear-gradient(135deg,#f4ad8b99,#80516e55 55%,#f49aa999) border-box; box-shadow:0 14px 36px #100b1740; }
+.timeline .note:hover { border-radius:18px; background:linear-gradient(145deg,#34243a,#251c2b 75%) padding-box,linear-gradient(135deg,#f4ad8b99,#80516e55 55%,#f49aa999) border-box; }
+.timeline .note::before,.timeline .note time::before { content:none; display:none; }
+.timeline .note time { grid-column:1; grid-row:1; display:flex; flex-direction:column; align-items:center; gap:0; padding:12px 8px 10px; margin:0; text-align:center; border-radius:10px; background:linear-gradient(145deg,#f4ad8b,#efa2c6); color:#352235; box-shadow:0 5px 14px #120b1830; }
+.timeline .note time strong { font:600 42px/1.05 Fraunces,Georgia,serif; color:inherit; }
+.timeline .note time .date-month { font:700 12px/1.5 Inter,Arial,sans-serif; text-transform:uppercase; letter-spacing:.12em; }
+.timeline .note time .date-clock { font:500 12px/1.5 Inter,Arial,sans-serif; margin-top:8px; padding-top:6px; border-top:1px solid #35223530; width:100%; }
+.timeline .note time .date-clock::before { content:none; }
+.timeline .note > div { grid-column:2; grid-row:1; width:100%; min-width:0; padding-left:24px; border-left:1px solid #80516e65; overflow-wrap:anywhere; }
+.timeline .note p { font-size:16px; line-height:1.75; }
+.timeline .note p + p { margin-top:14px; }
+.timeline .note img,.timeline .note video { display:block; max-width:100%; height:auto; border-radius:10px; margin:14px 0; }
+.timeline .note iframe { max-width:100%; width:100%; aspect-ratio:16/9; height:auto; border:0; border-radius:10px; }
+.timeline .note pre { overflow:auto; max-width:100%; }
+.timeline .note blockquote { margin:14px 0; padding-left:14px; border-left:2px solid var(--rose); color:var(--muted); }
+.reader-controls { margin:20px 0 8px; }
+.reader-controls button { border-radius:999px; padding:9px 15px; background:#a04c7912; }
+.sunset { max-width:600px; }
+@media(max-width:520px){ main.shell { width:calc(100% - 32px); } .timeline .note { grid-template-columns:minmax(0,1fr); gap:18px; padding:20px; min-height:200px; } .timeline .note time { flex-direction:row; justify-self:start; align-items:baseline; gap:7px; padding:8px 12px; } .timeline .note time strong { font-size:26px; } .timeline .note time .date-clock { width:auto; margin:0 0 0 4px; padding:0 0 0 10px; border-top:0; border-left:1px solid #35223530; } .timeline .note > div { grid-column:1; grid-row:2; padding:0; border:0; } .timeline .note p { font-size:15px; } }
+
 </style>
   </head>
   <body>
@@ -645,7 +668,7 @@ const availableYears = [...new Set(archives.map(a=>a.dataset.year))].sort((a,b)=
 availableYears.forEach(year=>picker.add(new Option(year,year)));
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 document.querySelectorAll('.month span').forEach(el=>el.textContent=el.textContent.replace(/\s+\d{4}$/, ''));
-document.querySelectorAll('.note time').forEach(el=>{ const m=el.getAttribute('datetime').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/); if(m) el.textContent=Number(m[3])+' '+months[Number(m[2])-1].slice(0,3)+' · '+m[4]; });
+document.querySelectorAll('.note time').forEach(el=>{ const m=el.getAttribute('datetime').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/); if(m) { const day=document.createElement('strong'); day.textContent=Number(m[3]); const month=document.createElement('span'); month.className='date-month'; month.textContent=months[Number(m[2])-1].slice(0,3); const clock=document.createElement('span'); clock.className='date-clock'; clock.textContent=m[4]; el.replaceChildren(day,month,clock); } });
 function syncYear(){const requested=location.hash.replace(/^#year-/,'');const year=availableYears.includes(requested)?requested:availableYears[0];picker.value=year||'';archives.forEach(a=>{const visible=a.dataset.year===year; if(visible&&a.hidden){a.classList.remove('entering');void a.offsetWidth;a.classList.add('entering');}a.hidden=!visible;});}
 picker.addEventListener('change',()=>{location.hash='year-'+picker.value;});
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#year-'))syncYear();});
