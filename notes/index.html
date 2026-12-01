@@ -478,6 +478,109 @@
           top: 19px;
         }
       }
+
+      /* Refined timeline */
+      body {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E"), var(--page-gradient);
+        background-repeat: repeat, no-repeat;
+      }
+
+      /* Reading progress beneath the sticky header */
+      .reading-progress {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        pointer-events: none;
+      }
+
+      .reading-progress span {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, var(--coral), var(--rose));
+      }
+
+      .timeline section:last-of-type::before {
+        bottom: 0;
+        background: linear-gradient(to bottom, var(--marker), var(--marker) calc(100% - 48px), transparent);
+      }
+
+      /* Clip only the heading text, not its solid marker. */
+      .month span {
+        background: linear-gradient(100deg, var(--marker), var(--next-marker));
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      /* Hollow entry markers: mask the line behind each ring. */
+      .note::before {
+        width: 10px;
+        height: 10px;
+        box-sizing: border-box;
+        border: 2px solid var(--marker);
+        background: var(--bg);
+        z-index: 1;
+      }
+
+      .note time {
+        line-height: 1.25;
+      }
+
+      .note time strong {
+        font-family: Fraunces, Georgia, serif;
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--marker);
+      }
+
+      .note time .date-month {
+        display: block;
+        font-size: 10px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        margin-top: 3px;
+      }
+
+      .note time .date-clock {
+        display: block;
+        margin-top: 5px;
+      }
+
+      .note:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: var(--timeline-indent);
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, var(--line), transparent);
+        opacity: .4;
+      }
+
+      .note img {
+        border-radius: 10px;
+      }
+
+      @media (max-width: 520px) {
+        .note time strong {
+          font-size: 24px;
+        }
+
+        .note time .date-month,
+        .note time .date-clock {
+          margin-top: 0;
+        }
+      }
+
+      @media (forced-colors: active) {
+        .month span {
+          background: none;
+          color: CanvasText;
+        }
+      }
     </style>
   </head>
   <body>
@@ -503,17 +606,19 @@
           </svg>
         </button>
       </div>
+      <div class="reading-progress" aria-hidden="true"><span></span></div>
     </header>
     <main class="shell">
       <h1>Notes</h1>
       <div class="years" aria-label="Archive years"></div>
       <div class="timeline" data-year="2026">
         <section aria-label="November 2026">
-          <h2 class="month">November 2026</h2>
+          <h2 class="month"><span>November 2026</span></h2>
           <article class="note">
             <time datetime="2026-11-30T23:40">
-              <strong>30 Nov</strong>
-              <span>23:40</span>
+              <strong>30</strong>
+              <span class="date-month">Nov</span>
+              <span class="date-clock">23:40</span>
             </time>
             <div>
               <p>Testing my new microblog!</p>
@@ -523,8 +628,9 @@
 
           <article class="note">
             <time datetime="2026-11-29T22:14">
-              <strong>29 Nov</strong>
-              <span>22:14</span>
+              <strong>29</strong>
+              <span class="date-month">Nov</span>
+              <span class="date-clock">22:14</span>
             </time>
             <div>
               <p>Finally got the diary calendar working on the site. Feels good to see it all come together.</p>
@@ -533,8 +639,9 @@
 
           <article class="note">
             <time datetime="2026-11-28T18:47">
-              <strong>28 Nov</strong>
-              <span>18:47</span>
+              <strong>28</strong>
+              <span class="date-month">Nov</span>
+              <span class="date-clock">18:47</span>
             </time>
             <div>
               <p>Absolutely exhausted. Work, people, everything. Long nap, strong coffee and the new Evanescence album on repeat.</p>
@@ -543,8 +650,9 @@
 
           <article class="note">
             <time datetime="2026-11-26T21:03">
-              <strong>26 Nov</strong>
-              <span>21:03</span>
+              <strong>26</strong>
+              <span class="date-month">Nov</span>
+              <span class="date-clock">21:03</span>
             </time>
             <div>
               <p>Watching more of <em>The Unmade Season</em> tonight. Still impressed at how good it is, AI or not.</p>
@@ -553,11 +661,12 @@
 
         </section>
         <section aria-label="October 2026">
-          <h2 class="month">October 2026</h2>
+          <h2 class="month"><span>October 2026</span></h2>
           <article class="note">
             <time datetime="2026-10-29T21:15">
-              <strong>29 Oct</strong>
-              <span>21:15</span>
+              <strong>29</strong>
+              <span class="date-month">Oct</span>
+              <span class="date-clock">21:15</span>
             </time>
             <div>
               <p>The best part of this time of year is getting home, putting the lamps on and having nowhere else to be.</p>
@@ -566,8 +675,9 @@
 
           <article class="note">
             <time datetime="2026-10-17T13:42">
-              <strong>17 Oct</strong>
-              <span>13:42</span>
+              <strong>17</strong>
+              <span class="date-month">Oct</span>
+              <span class="date-clock">13:42</span>
             </time>
             <div>
               <p>A little coffee break turned into an hour of browsing old websites.</p>
@@ -578,11 +688,12 @@
       </div>
       <div class="timeline" data-year="2025" hidden>
         <section aria-label="November 2025">
-          <h2 class="month">November 2025</h2>
+          <h2 class="month"><span>November 2025</span></h2>
           <article class="note">
             <time datetime="2025-11-30T23:43">
-              <strong>30 Nov</strong>
-              <span>23:43</span>
+              <strong>30</strong>
+              <span class="date-month">Nov</span>
+              <span class="date-clock">23:43</span>
             </time>
             <div>
               <p>Wibbly wobble.</p>
@@ -593,11 +704,12 @@
       </div>
       <div class="timeline" data-year="1993" hidden>
         <section aria-label="February 1993">
-          <h2 class="month">February 1993</h2>
+          <h2 class="month"><span>February 1993</span></h2>
           <article class="note">
             <time datetime="1993-02-16T17:00">
-              <strong>16 Feb</strong>
-              <span>17:00</span>
+              <strong>16</strong>
+              <span class="date-month">Feb</span>
+              <span class="date-clock">17:00</span>
             </time>
             <div>
               <p>I have just been born. This feels like a mistake.</p>
@@ -632,6 +744,22 @@
       const years = document.querySelector('.years');
       const availableYears = [...new Set(archives.map(archive => archive.dataset.year))].sort((a, b) => Number(b) - Number(a));
 
+      // Update progress for the currently visible archive.
+      const progress = document.querySelector('.reading-progress span');
+
+      function updateProgress() {
+        const distance = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = distance > 0 ? Math.min(100, Math.max(0, window.scrollY / distance * 100)) : 0;
+        progress.style.width = percent + '%';
+      }
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+      window.addEventListener('load', updateProgress);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(updateProgress).observe(document.querySelector('main'));
+      }
+
       function showYear(year) {
         if (!availableYears.includes(year)) {
           year = availableYears[0];
@@ -665,6 +793,7 @@
 
       function syncYear() {
         showYear(location.hash.replace(/^#year-/, ''));
+        requestAnimationFrame(updateProgress);
       }
 
       window.addEventListener('hashchange', () => {
