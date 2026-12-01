@@ -57,8 +57,9 @@
       /* Journal cards */
       main.shell { width: min(100% - 112px, 800px); padding: clamp(32px, 7vh, 85px) 0 32px; position: relative; }
       .month { display: none; }
+      .timeline { overflow: clip; overflow-clip-margin: 12px; transition: height 300ms ease; }
       .note {
-        padding: clamp(22px, 4vw, 40px); border: 2px solid transparent; border-radius: 22px;
+        min-height: 220px; padding: clamp(22px, 4vw, 40px); border: 2px solid transparent; border-radius: 22px;
         background: linear-gradient(145deg, #34243a, #251c2b 75%) padding-box,
                     linear-gradient(135deg, var(--coral), var(--line) 55%, var(--rose)) border-box;
         box-shadow: 0 14px 36px #100b1740;
@@ -81,7 +82,7 @@
       .note blockquote { margin: 14px 0; padding-left: 14px; border-left: 2px solid var(--rose); color: var(--muted); }
       /* Reader controls */
       .reader-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 24px 0 8px; }
-      .reader-controls button { position: absolute; top: var(--arrow-y, 140px); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid #80516e80; border-radius: 50%; color: var(--accent); background: #a04c792b; cursor: pointer; }
+      .reader-controls button { position: absolute; top: calc(clamp(32px, 7vh, 85px) + 90px); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid #80516e80; border-radius: 50%; color: var(--accent); background: #a04c792b; cursor: pointer; }
       .reader-controls button:disabled { opacity: .3; cursor: default; }
       .reader-controls button svg { width: 22px; height: 22px; }
       .reader-controls .newer { left: -50px; }
@@ -113,7 +114,7 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .timeline.entering, .note.slide-next, .note.slide-prev { animation: none; }
-        a { transition: none; }
+        a, .timeline { transition: none; }
       }
       @media (forced-colors: active) { .note { border-color: CanvasText; } }
     </style>
@@ -165,9 +166,21 @@ const hint=document.querySelector('.reader-hint');
 const newer=controls.querySelector('.newer'), older=controls.querySelector('.older');
 const count=controls.querySelector('.reader-count');
 const dots=document.querySelector('.reader-dots');
-const observer=new ResizeObserver(()=>{const p=posts[position];if(p&&!p.hidden){const main=document.querySelector('main');main.style.setProperty('--arrow-y',`${p.getBoundingClientRect().top-main.getBoundingClientRect().top+p.offsetHeight/2-20}px`);}});
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let activeArchive = null;
+const observer = new ResizeObserver(() => {
+  const post = posts[position];
+  if (post && activeArchive && !activeArchive.hidden) {
+    activeArchive.style.height = `${post.offsetHeight}px`;
+  }
+});
 let posts=[], position=0, currentYear;
 function renderPost(direction=0){
+  const archive = activeArchive;
+  if (archive && direction && !reducedMotion.matches) {
+    archive.style.height = `${archive.getBoundingClientRect().height}px`;
+    void archive.offsetHeight;
+  }
   posts.forEach((post,i)=>{post.hidden=i!==position;post.classList.remove('slide-next','slide-prev');});
   const post=posts[position];
   if(post&&direction){void post.offsetWidth;post.classList.add(direction>0?'slide-next':'slide-prev');}
@@ -177,12 +190,18 @@ function renderPost(direction=0){
   dots.hidden=posts.length<2; dots.replaceChildren();
   const first=Math.max(0,Math.min(position-2,posts.length-7));
   for(let i=first;i<Math.min(first+7,posts.length);i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Post ${i+1}`);b.setAttribute('aria-current',String(i===position));b.addEventListener('click',()=>movePost(i-position));dots.append(b);}
-  observer.disconnect();if(post)observer.observe(post);
+  observer.disconnect();
+  if (post && archive) {
+    archive.style.height = `${post.offsetHeight}px`;
+    observer.observe(post);
+  }
 }
 function movePost(delta){const next=position+delta;if(next<0||next>=posts.length)return;position=next;renderPost(delta);if(window.scrollY>0)window.scrollTo({top:0,behavior:"instant"});}
 function resetReader(){
  const year=picker.value;if(year===currentYear)return;currentYear=year;
  const archive=archives.find(a=>a.dataset.year===year);
+ if(activeArchive) activeArchive.style.height = "";
+ activeArchive = archive;
  posts=archive?Array.from(archive.querySelectorAll('.note')):[];
  posts.sort((a,b)=>(b.querySelector('time')?.dateTime||'').localeCompare(a.querySelector('time')?.dateTime||''));
  position=0;renderPost();
