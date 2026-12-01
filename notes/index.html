@@ -541,7 +541,33 @@
       .note time .date-clock::before { content: "·"; margin: 0 6px 0 3px; }
       .note p { font-size: 15px; line-height: 1.75; }
       .note:not(:last-child)::after { left: 0; opacity: .65; }
-    </style>
+    
+      /* Streamlined editorial feed */
+      :root { --bg:#21172b; --surface:#25192d; --page-gradient:radial-gradient(ellipse at 5% 10%,#42243d 0%,transparent 55%),linear-gradient(140deg,#24182d,#1e1729 60%,#291b35); }
+      .shell { width:min(100% - 40px, 560px); }
+      main { padding-top:48px; }
+      .feed-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+      h1 { font-size:48px; color:#f39ab7; margin:0; padding:0; }
+      h1::after { content:none; }
+      .tagline { color:var(--muted); font-style:italic; margin:2px 0 24px; }
+      .feed-intro { border-bottom:1px solid #b96b90; margin-bottom:30px; }
+      .year-select { font:inherit; color:var(--text); background:var(--surface); border:1px solid #a45c82; border-radius:8px; padding:7px 12px; cursor:pointer; }
+      .timeline section { padding:0 0 22px; }
+      .month { padding:0; margin:0 0 10px; font:700 14px/1.5 Inter,Arial,sans-serif; text-transform:uppercase; letter-spacing:.22em; }
+      .note { display:flex; flex-direction:column; gap:12px; padding:16px 0 22px; border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent); }
+      .note > div { order:0; width:100%; }
+      .note time { order:1; display:block; margin:0; font-size:12px; color:var(--muted); }
+      .note time strong,.note time .date-month,.note time .date-clock { display:inline; font:inherit; color:inherit; margin:0; letter-spacing:normal; text-transform:none; }
+      .note time .date-clock::before { content:' · '; margin:0; }
+      .note p { font-size:16px; line-height:1.65; }
+      .note:not(:last-child)::after,.note::before,.month::before,.timeline section::before { content:none; }
+      footer { gap:12px; padding:10px 0 48px; }
+      footer::before { content:none; }
+      .sunset { width:100%; height:auto; display:block; }
+      .top { flex-direction:column-reverse; color:var(--accent); }
+      nav a[aria-current] { color:var(--rose); font-weight:600; }
+      @media(max-width:520px) { main { padding-top:30px; } h1 { font-size:40px; } .note { padding:14px 0 20px; } }
+</style>
   </head>
   <body>
     <header>
@@ -552,16 +578,15 @@
         </a>
         <nav aria-label="Navigation">
           <a href="https://lewis.lc/">Home</a>
+          <a href="https://lewis.lc/notes/" aria-current="page">Notes</a>
           <a href="https://lewis.lc/diary/">Diary</a>
           <a href="https://lewis.lc/myspace/">MySpace</a>
           <a href="https://lewis.lc/livejournal/">LiveJournal</a>
         </nav>
       </div>
-      <div class="reading-progress" aria-hidden="true"><span></span></div>
     </header>
     <main class="shell">
-      <h1>Notes</h1>
-      <div class="years" aria-label="Archive years"></div>
+      <div class="feed-intro"><div class="feed-heading"><h1>Notes</h1><select class="year-select" aria-label="Archive year"></select></div><p class="tagline">Little moments, passing thoughts.</p></div>
       <div class="timeline" data-year="2026">
         <section aria-label="November 2026">
           <h2 class="month"><span>November 2026</span></h2>
@@ -670,6 +695,7 @@
         </section>
       </div>
       <footer>
+        <img class="sunset" src="sunset.png" alt="" width="960" height="269">
         <a class="top" href="#top">
           Back to top
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -679,70 +705,17 @@
       </footer>
     </main>
     <script>
-      // Generate year links from the available timeline sections.
-      const archives = Array.from(document.querySelectorAll('.timeline[data-year]'));
-      const years = document.querySelector('.years');
-      const availableYears = [...new Set(archives.map(archive => archive.dataset.year))].sort((a, b) => Number(b) - Number(a));
-
-      // Update progress for the currently visible archive.
-      const progress = document.querySelector('.reading-progress span');
-
-      function updateProgress() {
-        const distance = document.documentElement.scrollHeight - window.innerHeight;
-        const percent = distance > 0 ? Math.min(100, Math.max(0, window.scrollY / distance * 100)) : 0;
-        progress.style.width = percent + '%';
-      }
-
-      window.addEventListener('scroll', updateProgress, { passive: true });
-      window.addEventListener('resize', updateProgress);
-      window.addEventListener('load', updateProgress);
-      if ('ResizeObserver' in window) {
-        new ResizeObserver(updateProgress).observe(document.querySelector('main'));
-      }
-
-      function showYear(year) {
-        if (!availableYears.includes(year)) {
-          year = availableYears[0];
-        }
-        archives.forEach(archive => {
-          const visible = archive.dataset.year === year;
-          const wasHidden = archive.hidden;
-          archive.hidden = !visible;
-          if (visible && wasHidden) {
-            archive.classList.remove('entering');
-            void archive.offsetWidth;
-            archive.classList.add('entering');
-          }
-        });
-        years.querySelectorAll('a').forEach(link => {
-          if (link.dataset.year === year) {
-            link.setAttribute('aria-current', 'true');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
-      }
-
-      availableYears.forEach(year => {
-        const link = document.createElement('a');
-        link.href = '#year-' + year;
-        link.dataset.year = year;
-        link.textContent = year;
-        years.append(link);
-      });
-
-      function syncYear() {
-        showYear(location.hash.replace(/^#year-/, ''));
-        requestAnimationFrame(updateProgress);
-      }
-
-      window.addEventListener('hashchange', () => {
-        if (location.hash.startsWith('#year-')) {
-          syncYear();
-        }
-      });
-      syncYear();
-
-    </script>
+const archives = Array.from(document.querySelectorAll('.timeline[data-year]'));
+const picker = document.querySelector('.year-select');
+const availableYears = [...new Set(archives.map(a=>a.dataset.year))].sort((a,b)=>Number(b)-Number(a));
+availableYears.forEach(year=>picker.add(new Option(year,year)));
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+document.querySelectorAll('.month span').forEach(el=>el.textContent=el.textContent.replace(/\s+\d{4}$/, ''));
+document.querySelectorAll('.note time').forEach(el=>{ const m=el.getAttribute('datetime').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/); if(m) el.textContent=Number(m[3])+' '+months[Number(m[2])-1]+' · '+m[4]; });
+function syncYear(){const requested=location.hash.replace(/^#year-/,'');const year=availableYears.includes(requested)?requested:availableYears[0];picker.value=year||'';archives.forEach(a=>{const visible=a.dataset.year===year; if(visible&&a.hidden){a.classList.remove('entering');void a.offsetWidth;a.classList.add('entering');}a.hidden=!visible;});}
+picker.addEventListener('change',()=>{location.hash='year-'+picker.value;});
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#year-'))syncYear();});
+syncYear();
+</script>
   </body>
 </html>
