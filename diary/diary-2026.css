@@ -1833,3 +1833,22 @@ html[data-theme="dark"] td[style*="#c16b8266"] {
   outline: 2px solid var(--brand);
   outline-offset: 4px;
 }
+
+
+/* Static year navigation: keep the chevron beside its label. */
+.release-nav > a {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+.release-nav > a > .year-chevron {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin: 0;
+}
