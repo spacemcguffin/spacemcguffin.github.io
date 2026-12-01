@@ -587,6 +587,25 @@
 footer { padding-top:20px; }
 @media(max-width:520px){ .timeline .note { grid-template-columns:40px minmax(0,1fr); column-gap:10px; padding:14px 2px; } .timeline .note::before { width:40px; height:40px; } }
 
+
+/* Single-post reader */
+.timeline .note[hidden] { display:none !important; }
+.timeline .note { border:1px solid #80516e65 !important; border-radius:12px; background:#a04c7912; padding:20px 16px; min-height:150px; touch-action:pan-y pinch-zoom; }
+.timeline .note:hover { background:#a04c7917; border-radius:12px; }
+.timeline .note.slide-next { animation:slide-next .24s ease both; }
+.timeline .note.slide-prev { animation:slide-prev .24s ease both; }
+@keyframes slide-next { from { opacity:0; transform:translateX(18px); } to { opacity:1; transform:translateX(0); } }
+@keyframes slide-prev { from { opacity:0; transform:translateX(-18px); } to { opacity:1; transform:translateX(0); } }
+.reader-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:16px 0 8px; }
+.reader-controls[hidden] { display:none; }
+.reader-controls button { display:flex; align-items:center; gap:5px; font:inherit; color:var(--accent); background:transparent; border:1px solid #80516e80; border-radius:8px; padding:8px 12px; cursor:pointer; }
+.reader-controls button:disabled { opacity:.3; cursor:default; }
+.reader-controls button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.reader-count { color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+.reader-hint { text-align:center; color:var(--muted); font-size:11px; margin:0 0 12px; }
+.reader-hint[hidden] { display:none; }
+@media(max-width:520px){ .timeline .note { padding:16px 12px; } }
+@media(prefers-reduced-motion:reduce){ .timeline .note.slide-next,.timeline .note.slide-prev { animation:none; } }
 </style>
   </head>
   <body>
@@ -714,6 +733,7 @@ footer { padding-top:20px; }
 
         </section>
       </div>
+<div class="reader-controls" hidden aria-label="Post navigation"><button type="button" class="newer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Newer</button><span class="reader-count" role="status" aria-live="polite"></span><button type="button" class="older">Older<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><p class="reader-hint" hidden>Swipe or use the arrow keys</p>
       <footer>
         <img class="sunset" src="sunset.png" alt="" width="960" height="269">
         <a class="top" href="#top">
@@ -736,6 +756,36 @@ function syncYear(){const requested=location.hash.replace(/^#year-/,'');const ye
 picker.addEventListener('change',()=>{location.hash='year-'+picker.value;});
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#year-'))syncYear();});
 syncYear();
+
+const controls=document.querySelector('.reader-controls');
+const hint=document.querySelector('.reader-hint');
+const newer=controls.querySelector('.newer'), older=controls.querySelector('.older');
+const count=controls.querySelector('.reader-count');
+let posts=[], position=0, currentYear;
+function renderPost(direction=0){
+  posts.forEach((post,i)=>{post.hidden=i!==position;post.classList.remove('slide-next','slide-prev');});
+  const post=posts[position];
+  if(post&&direction){void post.offsetWidth;post.classList.add(direction>0?'slide-next':'slide-prev');}
+  newer.disabled=position===0; older.disabled=position>=posts.length-1;
+  count.textContent=posts.length?`${position+1} / ${posts.length}`:'0 / 0';
+  controls.hidden=!posts.length; hint.hidden=posts.length<2;
+}
+function movePost(delta){const next=position+delta;if(next<0||next>=posts.length)return;position=next;renderPost(delta);}
+function resetReader(){
+ const year=picker.value;if(year===currentYear)return;currentYear=year;
+ const archive=archives.find(a=>a.dataset.year===year);
+ posts=archive?Array.from(archive.querySelectorAll('.note')):[];
+ posts.sort((a,b)=>(b.querySelector('time')?.dateTime||'').localeCompare(a.querySelector('time')?.dateTime||''));
+ position=0;renderPost();
+}
+newer.addEventListener('click',()=>movePost(-1));older.addEventListener('click',()=>movePost(1));
+window.addEventListener('hashchange',resetReader);
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,textarea,select,button,a,[contenteditable],video,audio'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();movePost(e.key==='ArrowLeft'?-1:1);}});
+let gesture=null;
+document.querySelector('main').addEventListener('touchstart',e=>{if(e.touches.length!==1||!e.target.closest('.note')||e.target.closest('a,button,video,audio,iframe')){gesture=null;return;}gesture={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+document.querySelector('main').addEventListener('touchend',e=>{if(!gesture)return;const t=e.changedTouches[0];const dx=t.clientX-gesture.x,dy=t.clientY-gesture.y;gesture=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)movePost(dx<0?1:-1);},{passive:true});
+document.querySelector('main').addEventListener('touchcancel',()=>gesture=null,{passive:true});
+resetReader();
 </script>
   </body>
 </html>
