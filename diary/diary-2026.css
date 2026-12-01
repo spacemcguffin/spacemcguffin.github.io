@@ -1860,3 +1860,25 @@ html[data-theme="dark"] td[style*="#c16b8266"] {
 .release-nav1 { margin-top: 8px; }
 .release-nav1 a { display: flex; align-items: center; justify-content: center; }
 .release-nav a:focus-visible, .release-nav1 a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+/* Vice City soft pills — theme-specific colours */
+:root {
+    --pill-bg: #efc9dd;
+    --pill-text: #80385f;
+    --pill-hover: #e9b5d0;
+}
+html[data-theme="dark"] {
+    --pill-bg: #38283d;
+    --pill-text: #efa2c6;
+    --pill-hover: #50334d;
+}
+.release-nav a,
+.release-nav1 a {
+    background: var(--pill-bg);
+    color: var(--pill-text);
+}
+.release-nav a:hover,
+.release-nav1 a:hover {
+    background: var(--pill-hover);
+    color: var(--pill-text);
+}
