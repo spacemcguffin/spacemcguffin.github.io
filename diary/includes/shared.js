@@ -81,7 +81,7 @@
             </svg>`;
             const updateStyle = () => {
                 const classic = root.dataset.style === 'classic';
-                const label = classic ? 'Switch to Vice City style' : 'Switch to Classic style';
+                const label = classic ? 'Visit Vice City' : 'Switch to Classic style';
                 palette.title = label;
                 palette.setAttribute('aria-label', label);
                 palette.setAttribute('aria-pressed', String(classic));
