@@ -22,8 +22,8 @@
     html[data-theme="dark"] {
       --page: #19151f;
       --surface: #251c2b;
-      --surface-2: #38283d;
-      --surface-3: #49334c;
+      --surface-2: #2d2235;
+      --surface-3: #38283d;
       --text: #f3e6ef;
       --muted: #c0a9bc;
       --line: rgba(244,154,169,.22);
@@ -32,7 +32,7 @@
       --accent: #efa2c6;
       --accent-ink: #352632;
       --shadow: 0 24px 70px rgba(0, 0, 0, .40);
-      --hoverback-color: #38283d;
+      --hoverback-color: #2d2235;
     }
 
 
@@ -61,6 +61,7 @@
       color: var(--text);
       background:
         var(--page-gradient);
+      background-attachment: fixed;
       transition: background .25s ease, color .25s ease;
     }
 
@@ -1779,4 +1780,28 @@ html[data-theme="dark"] {
 .tab-button.active::after,
 .tab-list::after {
   background: var(--sunset);
+}
+
+/* Match the Notes page's deep purple sunset colours. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --line: rgba(128,81,110,.48);
+}
+html[data-theme="dark"] .site-header {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+html[data-theme="dark"] .top-strip {
+  background: #251c2b;
+}
+html[data-theme="dark"] .month {
+  color: #f4ad8b;
+}
+html[data-theme="dark"] td[style*="#c16b8266"] .month {
+  color: #f49aa9;
+}
+html[data-theme="dark"] td[style*="#d98b6866"] {
+  background-image: linear-gradient(to right, rgba(244,173,139,.18), transparent) !important;
+}
+html[data-theme="dark"] td[style*="#c16b8266"] {
+  background-image: linear-gradient(to right, rgba(244,154,169,.18), transparent) !important;
 }
