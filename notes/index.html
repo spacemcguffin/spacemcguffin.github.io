@@ -557,6 +557,7 @@
       .month::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--marker),transparent); opacity:.25; }
       .month span { flex-shrink:0; }
       .note { display:flex; flex-direction:column; gap:12px; padding:16px 0 22px; border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent); }
+      .timeline section:not(:last-of-type) > .note:last-of-type { border-bottom: 0; }
       .note > div { order:0; width:100%; }
       .note time { order:1; display:block; margin:0; font-size:12px; color:var(--muted); }
       .note time strong,.note time .date-month,.note time .date-clock { display:inline; font:inherit; color:inherit; margin:0; letter-spacing:normal; text-transform:none; }
@@ -713,7 +714,7 @@ const availableYears = [...new Set(archives.map(a=>a.dataset.year))].sort((a,b)=
 availableYears.forEach(year=>picker.add(new Option(year,year)));
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 document.querySelectorAll('.month span').forEach(el=>el.textContent=el.textContent.replace(/\s+\d{4}$/, ''));
-document.querySelectorAll('.note time').forEach(el=>{ const m=el.getAttribute('datetime').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/); if(m) el.textContent=Number(m[3])+' '+months[Number(m[2])-1]+' · '+m[4]; });
+document.querySelectorAll('.note time').forEach(el=>{ const m=el.getAttribute('datetime').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/); if(m) el.textContent=Number(m[3])+' '+months[Number(m[2])-1].slice(0,3)+' · '+m[4]; });
 function syncYear(){const requested=location.hash.replace(/^#year-/,'');const year=availableYears.includes(requested)?requested:availableYears[0];picker.value=year||'';archives.forEach(a=>{const visible=a.dataset.year===year; if(visible&&a.hidden){a.classList.remove('entering');void a.offsetWidth;a.classList.add('entering');}a.hidden=!visible;});}
 picker.addEventListener('change',()=>{location.hash='year-'+picker.value;});
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#year-'))syncYear();});
