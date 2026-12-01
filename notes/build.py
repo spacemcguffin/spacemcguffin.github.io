@@ -6,7 +6,7 @@ import re
 import mistune
 
 ROOT = Path(__file__).resolve().parent
-markdown = mistune.create_markdown(escape=True)
+markdown = mistune.create_markdown(escape=True, hard_wrap=True)
 months = 'January February March April May June July August September October November December'.split()
 posts = []
 for file in sorted((ROOT / 'posts').rglob('*.md')):
