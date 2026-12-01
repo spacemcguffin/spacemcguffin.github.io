@@ -124,8 +124,10 @@ body {
     }
 
     .brand-block {
-    width: 75px;
+    width: 40px;
     height: 40px;
+    border-radius: 50%;
+    flex: 0 0 40px;
     padding: 5px;
     display: grid;
     place-items: center;
@@ -1139,7 +1141,7 @@ tr:hover {
       :root { --header-height: 68px; }
       .top-strip { min-height: 34px; }
       .nav-shell, .page-shell { width: min(100% - 24px, 1240px); }
-      .brand-block { width: 75px; height: 40px; font-size: .78rem; }
+      .brand-block { width: 40px; height: 40px; }
       .product-grid { grid-template-columns: 1fr; padding-bottom: 48px; }
       .cover-column { position: static; }
       .details-column { min-width: 0; }
@@ -1765,3 +1767,30 @@ html:not([data-theme="dark"]) .theme-star {
   }
 }
  
+
+/* Circular branding and footer attribution */
+.brand-block {
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.footer-grid a.brand,
+.footer-grid a.brand:hover,
+.footer-grid a.brand:active,
+.footer-grid a.brand:focus {
+  text-decoration: none;
+}
+
+.footer-grid a.brand::after {
+  content: none;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
