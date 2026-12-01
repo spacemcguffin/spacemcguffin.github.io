@@ -528,6 +528,19 @@
           color: CanvasText;
         }
       }
+    
+      /* Feed layout: retain generated archive markup for build compatibility. */
+      .timeline { --timeline-indent: 0px; }
+      .timeline section { padding-bottom: 24px; }
+      .timeline section::before, .month::before, .note::before { display: none; }
+      .month { padding-left: 0; margin: 0 0 8px; }
+      .note { display: block; padding: 18px 0 22px; }
+      .note time { display: flex; align-items: baseline; gap: 5px; text-align: left; padding: 0; margin: 0 0 9px; font-size: 12px; line-height: 1.5; }
+      .note time strong { display: inline; font-size: 12px; font-weight: 600; color: var(--muted); }
+      .note time .date-month, .note time .date-clock { display: inline; font-size: 12px; margin: 0; letter-spacing: normal; text-transform: none; font-weight: 400; }
+      .note time .date-clock::before { content: "·"; margin: 0 6px 0 3px; }
+      .note p { font-size: 15px; line-height: 1.75; }
+      .note:not(:last-child)::after { left: 0; opacity: .65; }
     </style>
   </head>
   <body>
