@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
 
-    <link href="diary.css" rel="stylesheet" type="text/css" media="all">  
+    <link href="diary-2026.css" rel="stylesheet" type="text/css" media="all">  
 	
 
 
@@ -29,24 +29,24 @@
 
 <style id="diary-search-repair">
 :root {
-  --diary-ui-bg: rgba(255,255,255,.86);
-  --diary-ui-border: rgba(80,105,145,.28);
-  --diary-ui-text: #182235;
-  --diary-ui-muted: rgba(24,34,53,.54);
-  --diary-ui-focus: #6e8ec1;
-  --diary-ui-ring: rgba(110,142,193,.18);
-  --diary-ui-hover: rgba(110,142,193,.13);
-  --diary-ui-shadow: 0 8px 24px rgba(42,57,82,.10);
+  --diary-ui-bg: rgba(255,248,250,.86);
+  --diary-ui-border: rgba(160,76,121,.28);
+  --diary-ui-text: #352632;
+  --diary-ui-muted: rgba(53,38,50,.68);
+  --diary-ui-focus: #a04c79;
+  --diary-ui-ring: rgba(160,76,121,.18);
+  --diary-ui-hover: rgba(160,76,121,.13);
+  --diary-ui-shadow: 0 8px 24px rgba(70,35,60,.10);
 }
 
 html[data-theme="dark"] {
-  --diary-ui-bg: rgba(18,24,37,.9);
-  --diary-ui-border: rgba(154,181,226,.25);
-  --diary-ui-text: rgba(244,247,255,.96);
-  --diary-ui-muted: rgba(219,228,245,.6);
-  --diary-ui-focus: #9bbcff;
-  --diary-ui-ring: rgba(130,169,255,.22);
-  --diary-ui-hover: rgba(155,188,255,.14);
+  --diary-ui-bg: rgba(37,28,43,.9);
+  --diary-ui-border: rgba(244,154,169,.25);
+  --diary-ui-text: rgba(243,230,239,.96);
+  --diary-ui-muted: rgba(192,169,188,.9);
+  --diary-ui-focus: #efa2c6;
+  --diary-ui-ring: rgba(244,154,169,.22);
+  --diary-ui-hover: rgba(244,154,169,.14);
   --diary-ui-shadow: 0 10px 30px rgba(0,0,0,.28);
 }
 
@@ -239,8 +239,8 @@ html[data-theme="dark"] {
   overflow:hidden;
   isolation:isolate;
   background:
-    radial-gradient(circle at 76% 18%, rgba(125,184,239,.24), transparent 34%),
-    linear-gradient(112deg, #173f70 0%, #245b91 48%, #4d7faf 100%);
+    radial-gradient(circle at 76% 18%, rgba(244,173,139,.24), transparent 34%),
+    linear-gradient(112deg, #382138 0%, #75405e 48%, #a04c79 100%);
   color:#fff;
 }
 
@@ -269,7 +269,7 @@ html[data-theme="dark"] {
   z-index:-1;
   pointer-events:none;
   background:
-    linear-gradient(90deg, rgba(5,28,55,.18), transparent 32%, transparent 72%, rgba(255,255,255,.035));
+    linear-gradient(90deg, rgba(56,33,56,.18), transparent 32%, transparent 72%, rgba(255,255,255,.035));
 }
 
 .continuation-shell{
@@ -287,14 +287,14 @@ html[data-theme="dark"] {
   font-weight:600;
   letter-spacing:.12em;
   text-transform:uppercase;
-  color:rgba(224,239,255,.78);
+  color:rgba(255,230,239,.78);
 }
 
 .continuation-rule{
   display:block;
   width:100%;
   height:1px;
-  background:rgba(224,239,255,.58);
+  background:rgba(255,230,239,.58);
 }
 
 .continuation-end{
@@ -328,7 +328,7 @@ html[data-theme="dark"] {
   letter-spacing:-.035em;
   max-width:100%;
   margin-top:.14em;
-  color:#cfe8ff;
+  color:#ffd0b8;
   text-decoration:none;
 }
 
@@ -450,83 +450,6 @@ html[data-theme="dark"] {
 }
 </style>
 
-<style id="vice-city-theme">
-/* Page-specific sunset palette; shared diary.css remains unchanged. */
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #19151f;
-  --surface: #251c2b;
-  --text: #f3e6ef;
-  --muted: #c0a9bc;
-  --line: #80516e;
-  --border-color: #80516e;
-  --accent: #efa2c6;
-  --link: #efa2c6;
-  --coral: #f4ad8b;
-  --rose: #f49aa9;
-  --diary-ui-bg: #251c2b;
-  --diary-ui-border: #80516e;
-  --diary-ui-text: #f3e6ef;
-  --diary-ui-muted: #c0a9bc;
-  --diary-ui-focus: #f49aa9;
-  --diary-ui-ring: rgba(244,154,169,.18);
-  --diary-ui-hover: rgba(244,154,169,.12);
-  scrollbar-color: var(--rose) var(--bg);
-  scrollbar-width: thin;
-}
-body {
-  background: #19151f !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E"), linear-gradient(155deg,#382138 0%,#19151f 52%,#292039 100%) !important;
-  background-attachment: fixed !important;
-  color: var(--text) !important;
-  font-family: Inter, Arial, sans-serif;
-}
-::selection { background: #eaa0bd; color: #352632; }
-body main, .product-grid, .details-column, .tabs, .tab-panel, .maintable { background: transparent !important; }
-.site-header, .mobile-panel, footer, .top-strip, .credit-card {
-  background: var(--surface) !important;
-  color: var(--text) !important;
-  border-color: var(--line) !important;
-}
-body a, .release-number { color: var(--accent); }
-.brand-block { background: linear-gradient(135deg,var(--coral),var(--rose)) !important; color: #352632 !important; }
-.brand-copy, .desktop-nav a, .mobile-panel a, .footer-links a, .icon-btn { color: var(--text) !important; }
-.breadcrumbs, .breadcrumbs a, .credit-card small { color: var(--muted) !important; }
-.details-column h1, .month, footer h3 { font-family: Fraunces, Georgia, serif !important; font-weight: 600; }
-.details-column h1 { color: var(--coral); }
-.cover-frame { border-color: var(--line) !important; }
-.cover-frame img { border-radius: 10px; }
-.release-nav a, .release-nav1 a, .icon-btn { background: var(--surface) !important; border-color: var(--line) !important; }
-.tab-list { border-color: var(--line) !important; }
-.tab-list::after { background: linear-gradient(90deg,var(--coral),var(--rose)) !important; }
-.tab-button { color: var(--muted) !important; background: transparent !important; }
-.tab-button.active, .tab-button:hover { color: var(--coral) !important; }
-/* Preserve the original table and search logic; decorate its rows. */
-.maintable table { width: 100%; border-collapse: collapse; background: transparent !important; }
-.maintable tr, .maintable td { background: transparent !important; border-color: rgba(128,81,110,.28) !important; color: var(--text); }
-.maintable tr:has(.month) { --marker: var(--coral); --next-marker: var(--rose); }
-.maintable tr:has(.month).rose-month { --marker: var(--rose); --next-marker: var(--coral); }
-.maintable td:has(.month) { text-align: left !important; background: transparent !important; padding: 18px 12px 10px !important; }
-.maintable .month { display: flex; align-items: center; gap: 12px; color: var(--marker) !important; font-size: 1.3rem; }
-.maintable .month::before { content: ""; width: 12px; height: 12px; flex: 0 0 12px; border-radius: 50%; background: var(--marker); box-shadow: 0 0 10px var(--marker); }
-.maintable .month span { background: linear-gradient(90deg,var(--marker),var(--next-marker)); background-clip: text; -webkit-background-clip: text; color: transparent; }
-.maintable tr:not(:has(.month)) td:first-child { position: relative; color: var(--muted); border-right: 1px solid var(--line) !important; }
-.maintable tr:not(:has(.month)) td:first-child::after { content: ""; position: absolute; right: -5px; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; border: 1.5px solid var(--entry-marker,var(--coral)); border-radius: 50%; background: var(--bg); box-sizing: border-box; }
-.maintable tr:not(:has(.month)) td:nth-child(2) { padding-left: 16px; }
-.maintable tr:not(:has(.month)):hover td { background: rgba(244,154,169,.06) !important; }
-.maintable .eptitles { color: var(--text) !important; }
-.maintable tr[hidden] { display: none !important; }
-.continuation-section { background: radial-gradient(circle at 76% 18%,rgba(244,154,169,.18),transparent 45%),linear-gradient(112deg,#382138,#593047,#81516b) !important; }
-.continuation-year { color: var(--coral) !important; }
-.continuation-topline { color: var(--muted); }
-.continuation-rule { background: linear-gradient(90deg,transparent,var(--coral),var(--rose),transparent); }
-footer { border-top: 1px solid var(--line); }
-/* Full-width gradient revealed progressively, not compressed as it grows. */
-#diaryReadingProgress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 1100; pointer-events: none; }
-#diaryReadingProgress span { display: block; width: 0; height: 100%; border-radius: 0 3px 3px 0; background: linear-gradient(90deg,#f4ad8b,#e99b9e 45%,#f49aa9 75%,#efa2c6); background-size: 100vw 100%; box-shadow: 0 0 8px rgba(244,154,169,.35); }
-@media (forced-colors: active) { .maintable .month span { background: none; color: CanvasText; } }
-</style>
-
 </head>
 <body>
   <div class="top-strip">This page is currently being updated.</div>
@@ -551,6 +474,19 @@ footer { border-top: 1px solid var(--line); }
 			
 
       <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-icon-wrap" aria-hidden="true"> 
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24">
+              <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path>
+              <path class="theme-star theme-star-one" d="M18.5 3.5v3M17 5h3"></path>
+              <path class="theme-star theme-star-two" d="M20 8.7v2M19 9.7h2"></path>
+            </svg>
+          </span>
+        </button>
         <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -644,504 +580,504 @@ footer { border-top: 1px solid var(--line); }
 <tbody>
 
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">January 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #d98b6866, #ffffff00);"><div class="month">January 2026</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles">everything changes in the end</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">2</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">2</td>
 <td><div class="eptitles">the light of day</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">3</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">3</td>
 <td><div class="eptitles">chilled out</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">4</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">4</td>
 <td><div class="eptitles">trying to change</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">5</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">5</td>
 <td><div class="eptitles">i've been playing pretend</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">6</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">6</td>
 <td><div class="eptitles">dead names</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">7</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">7</td>
 <td><div class="eptitles">a walk in the park</div></td>
 </tr>	
 
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">February 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #c16b8266, #ffffff00);"><div class="month">February 2026</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles">farewell 42</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">2</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">2</td>
 <td><div class="eptitles">hello 33</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">3</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">3</td>
 <td><div class="eptitles">pandora's box</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">4</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">4</td>
 <td><div class="eptitles">triggers</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">5</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">5</td>
 <td><div class="eptitles">A&E</div></td>
 </tr>
 
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">March 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #d98b6866, #ffffff00);"><div class="month">March 2026</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles">never mind the paradox</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">2</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">2</td>
 <td><div class="eptitles">memes and nukes</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">3</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">3</td>
 <td><div class="eptitles">wobbly sets</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">4</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">4</td>
 <td><div class="eptitles">lewis &amp; charlotte</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">5</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">5</td>
 <td><div class="eptitles">devvo returns</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">6</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">6</td>
 <td><div class="eptitles">thanks for the memories</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">7</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">7</td>
 <td><div class="eptitles">hartnell fever</div></td>
 </tr>	
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">8</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">8</td>
 <td><div class="eptitles">day of the daleks</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">9</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">9</td>
 <td><div class="eptitles">mullet and the myrka</div></td>
 </tr>	
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">10</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">10</td>
 <td><div class="eptitles">waiting for bill</div></td>
 </tr>	
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">11</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">11</td>
 <td><div class="eptitles">back to hogwarts</div></td>
 </tr>
 
 
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">April 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #c16b8266, #ffffff00);"><div class="month">April 2026</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles">the nightmare begins</div></td>
 </tr>	
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">2</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">2</td>
 <td><div class="eptitles">fever dream</div></td>
 </tr>	
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">3</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">3</td>
 <td><div class="eptitles">nine years lost</div></td>
 </tr>	
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">4</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">4</td>
 <td><div class="eptitles">affairs in order</div></td>
 </tr>	
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">5</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">5</td>
 <td><div class="eptitles">into the wilderness</div></td>
 </tr>	
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">6</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">6</td>
 <td><div class="eptitles">lucky dip</div></td>
 </tr>	
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">7</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">7</td>
 <td><div class="eptitles">child at heart</div></td>
 </tr>	
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">8</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">8</td>
 <td><div class="eptitles">hazy memories</div></td>
 </tr>
 
 
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">May 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #d98b6866, #ffffff00);"><div class="month">May 2026</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles">soul and steel</div></td>
 </tr>
 
 
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">June 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #c16b8266, #ffffff00);"><div class="month">June 2026</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles">radio silence</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">2</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">2</td>
 <td><div class="eptitles">chavs and goths</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">3</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">3</td>
 <td><div class="eptitles">time of death</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">4</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">4</td>
 <td><div class="eptitles">parallel lives</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">5</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">5</td>
 <td><div class="eptitles">and then there were none</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">6</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">6</td>
 <td><div class="eptitles">solstice</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">7</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">7</td>
 <td><div class="eptitles">old school</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">8</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">8</td>
 <td><div class="eptitles">zoe, amy and gem</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">9</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">9</td>
 <td><div class="eptitles">hotness prevails</div></td>
 </tr>
 
 	
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">July 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #d98b6866, #ffffff00);"><div class="month">July 2026</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles">alive and clicking</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">2</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">2</td>
 <td><div class="eptitles">snapshot</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">3</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">3</td>
 <td><div class="eptitles">ghosts of time</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">4</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">4</td>
 <td><div class="eptitles">rhythm and blues</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">5</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">5</td>
 <td><div class="eptitles">every single day</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">6</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">6</td>
 <td><div class="eptitles">timelordwannabe</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">7</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">7</td>
 <td><div class="eptitles">morning matters</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">8</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">8</td>
 <td><div class="eptitles">boys don't cry</div></td>
 </tr>
 	
 	
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">August 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #c16b8266, #ffffff00);"><div class="month">August 2026</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles">reclamation</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">2</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">2</td>
 <td><div class="eptitles">autumn clearance</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">3</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">3</td>
 <td><div class="eptitles">save space</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">4</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">4</td>
 <td><div class="eptitles">under the weather</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">5</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">5</td>
 <td><div class="eptitles">eclipse</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">6</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">6</td>
 <td><div class="eptitles">bring back the weird</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">7</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">7</td>
 <td><div class="eptitles">eye spy</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">8</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">8</td>
 <td><div class="eptitles">don't wake me up</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">9</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">9</td>
 <td><div class="eptitles">shift happens (then you die)</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">10</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">10</td>
 <td><div class="eptitles">on the horizon</div></td>
 </tr>
 	
 
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">September 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #d98b6866, #ffffff00);"><div class="month">September 2026</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles">the final forty</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">2</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">2</td>
 <td><div class="eptitles">artificial history</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">3</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">3</td>
 <td><div class="eptitles">back to vice city</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">4</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">4</td>
 <td><div class="eptitles">fading into autumn</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">5</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">5</td>
 <td><div class="eptitles">season's grievings</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">6</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">6</td>
 <td><div class="eptitles">launch night</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">7</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">7</td>
 <td><div class="eptitles">turbulence</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">8</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">8</td>
 <td><div class="eptitles">park me tender</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">9</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">9</td>
 <td><div class="eptitles">character development</div></td>
 </tr>
 	
 
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">October 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #c16b8266, #ffffff00);"><div class="month">October 2026</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles">past tense</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">2</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">2</td>
 <td><div class="eptitles">bitter and toast</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">3</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">3</td>
 <td><div class="eptitles">unfinished business</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">4</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">4</td>
 <td><div class="eptitles">the kennedy assassination</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">5</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">5</td>
 <td><div class="eptitles">cutting the strings</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">6</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">6</td>
 <td><div class="eptitles">locked in</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">7</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">7</td>
 <td><div class="eptitles">who cares?</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">8</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">8</td>
 <td><div class="eptitles">developing stories</div></td>
 </tr>
 
 
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">November 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #d98b6866, #ffffff00);"><div class="month">November 2026</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles">[[friendship]]</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">2</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">2</td>
 <td><div class="eptitles">blue and black</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">3</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">3</td>
 <td><div class="eptitles">note to self</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">4</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">4</td>
 <td><div class="eptitles">cold comfort</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">5</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">5</td>
 <td><div class="eptitles">while the world sleeps</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">6</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">6</td>
 <td><div class="eptitles">nobody's first choice</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">7</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">7</td>
 <td><div class="eptitles">everything old is new again</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">8</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">8</td>
 <td><div class="eptitles">the end of an era</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">9</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">9</td>
 <td><div class="eptitles">welcome to leonida</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">10</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">10</td>
 <td><div class="eptitles">relics of the past</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">11</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">11</td>
 <td><div class="eptitles">eye of the storm</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">12</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">12</td>
 <td><div class="eptitles">exhausted / sanctuary</div></td>
 </tr>
 
 
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #6e8ec1a1, #ffffff00);"><div class="month">November 2026</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #c16b8266, #ffffff00);"><div class="month">November 2026</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #5c7aa91f;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--line);text-align:center;background-color: #f49aa91f;">1</td>
 <td><div class="eptitles"> </div></td>
 </tr>
 
@@ -1165,106 +1101,106 @@ footer { border-top: 1px solid var(--line); }
 <tbody>
 
 <tr>
-<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #a66ec1a1, #ffffff00);"><div class="month">Wilderness Years</div></td>
+<td colspan="2" style="text-align: center;background-image: linear-gradient(to right, #c17aab66, #ffffff00);"><div class="month">Wilderness Years</div></td>
 </tr>
 	
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">1</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">1</td>
 <td><div class="eptitles">out of sync</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">2</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">2</td>
 <td><div class="eptitles">leaving the mill</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">3</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">3</td>
 <td><div class="eptitles">from edge end to edge hill</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">4</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">4</td>
 <td><div class="eptitles">overdose</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">5</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">5</td>
 <td><div class="eptitles">summer sanctuary</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">6</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">6</td>
 <td><div class="eptitles">death at winter quay</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">7</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">7</td>
 <td><div class="eptitles">sophie and joedy</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">8</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">8</td>
 <td><div class="eptitles">long distance lover</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">9</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">9</td>
 <td><div class="eptitles">doctor who misadventures</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">10</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">10</td>
 <td><div class="eptitles">anniversary fever</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">11</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">11</td>
 <td><div class="eptitles">electric blue</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">12</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">12</td>
 <td><div class="eptitles">living and dying on the internet</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">13</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">13</td>
 <td><div class="eptitles">2:1 and 21</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">14</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">14</td>
 <td><div class="eptitles">kinky weekend</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">15</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">15</td>
 <td><div class="eptitles">busted with lara</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">16</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">16</td>
 <td><div class="eptitles">lucie, lara and voldemort</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">17</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">17</td>
 <td><div class="eptitles">never going back</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">18</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">18</td>
 <td><div class="eptitles">back to the mill</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">19</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">19</td>
 <td><div class="eptitles">lewis and amy</div></td>
 </tr>
 
 <tr>
-<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #8a54a426;">20</td>
+<td style="width: 10%; border-right: 1px solid var(--border-color);text-align:center;background-color: #efa2c626;">20</td>
 <td><div class="eptitles">retrospective</div></td>
 </tr>
 		
@@ -1392,10 +1328,27 @@ footer { border-top: 1px solid var(--line); }
 
   <script>
     const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
     const menuToggle = document.getElementById('menuToggle');
     const mobilePanel = document.getElementById('mobilePanel');
     const toast = document.getElementById('toast');
 
+    const savedTheme = localStorage.getItem('release-theme');
+    if (savedTheme) root.dataset.theme = savedTheme;
+    updateThemeIcon();
+
+    themeToggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('release-theme', root.dataset.theme);
+      updateThemeIcon();
+    });
+
+    function updateThemeIcon() {
+      const darkMode = root.dataset.theme === 'dark';
+      const nextTheme = darkMode ? 'light' : 'dark';
+      themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+      themeToggle.setAttribute('title', `Switch to ${nextTheme} mode`);
+    }
 
     menuToggle.addEventListener('click', () => {
       const isOpen = mobilePanel.classList.toggle('open');
@@ -1759,35 +1712,5 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 </script>
 
-<div id="diaryReadingProgress" aria-hidden="true"><span></span></div>
-<script>
-  // Alternate month colours without changing the original table structure.
-  document.querySelectorAll('.maintable table').forEach(table => {
-    let month = -1;
-    table.querySelectorAll('tbody > tr').forEach(row => {
-      const heading = row.querySelector('.month');
-      if (heading) {
-        month++;
-        row.classList.toggle('rose-month', month % 2 === 1);
-        const text = document.createElement('span');
-        text.textContent = heading.textContent;
-        heading.replaceChildren(text);
-      } else {
-        row.style.setProperty('--entry-marker', month % 2 === 1 ? 'var(--rose)' : 'var(--coral)');
-      }
-    });
-  });
-  const diaryProgress = document.querySelector('#diaryReadingProgress span');
-  function updateDiaryProgress() {
-    const distance = document.documentElement.scrollHeight - window.innerHeight;
-    const percent = distance > 0 ? Math.max(0, Math.min(100, window.scrollY / distance * 100)) : 0;
-    diaryProgress.style.width = percent + '%';
-  }
-  window.addEventListener('scroll', updateDiaryProgress, { passive: true });
-  window.addEventListener('resize', updateDiaryProgress);
-  window.addEventListener('load', updateDiaryProgress);
-  if ('ResizeObserver' in window) new ResizeObserver(updateDiaryProgress).observe(document.body);
-  updateDiaryProgress();
-</script>
 </body>
 </html>
