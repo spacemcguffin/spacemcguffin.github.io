@@ -334,7 +334,7 @@ html[data-style="golden"] .continuation-topline {color:#f4e7d1;}
 
 </head>
 <body>
-  <div class="top-strip">2008 – Golden Hour</div>
+  <div class="top-strip" data-light-message="2008 – Golden Hour" data-dark-message="2008 – Golden Hour after dark">2008 – Golden Hour</div>
 
   <div id="shared-header" data-title="2008 Diary"></div>
 
@@ -4074,28 +4074,6 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 
-<script>
-(() => {
-  const root = document.documentElement;
-  const strip = document.querySelector('.top-strip');
-  if (!strip) return;
-  const message = document.createElement('span');
-  const current = () => root.dataset.theme === 'dark' ? '2008 – Golden Hour after dark' : '2008 – Golden Hour';
-  message.textContent = current();
-  strip.replaceChildren(message);
-  let animation;
-  new MutationObserver(async () => {
-    if (animation) animation.cancel();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !message.animate) { message.textContent = current(); return; }
-    const fade = message.animate([{opacity:1},{opacity:0}], {duration:150,fill:'forwards'});
-    animation = fade;
-    try { await fade.finished; } catch (_) { return; }
-    if (animation !== fade) return;
-    message.textContent = current();
-    fade.cancel();
-    animation = message.animate([{opacity:0},{opacity:1}], {duration:220});
-  }).observe(root,{attributes:true,attributeFilter:['data-theme']});
-})();
-</script>
+
 </body>
 </html>
