@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-style="golden">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -14,7 +14,16 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
 
-    <link href="diary.css" rel="stylesheet" type="text/css" media="all">  
+    <script>
+  // Restore appearance preference before rendering.
+  try {
+    const mode = localStorage.getItem('release-theme');
+    if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+  } catch (_) {}
+</script>
+<link href="diary-2008.css" rel="stylesheet" type="text/css" media="all">
+
+<link rel="preload" href="diary-2008.css" as="style">  
 	
 
 <style>
@@ -311,9 +320,21 @@ html[data-theme="dark"] {
 </style>
 
   <script src="/diary/includes/shared.js" defer></script>
+<style>
+html[data-style="golden"] {--diary-ui-bg:var(--surface);--diary-ui-border:var(--line);--diary-ui-text:var(--text);--diary-ui-muted:var(--muted);--diary-ui-focus:var(--accent);--diary-ui-ring:rgba(180,125,62,.22);--diary-ui-hover:var(--surface-2);--diary-ui-shadow:0 8px 24px rgba(90,60,30,.12);}
+html[data-style="golden"] td[style*="#6e8ec1a1"] {background-image:linear-gradient(to right,var(--pill-bg),transparent)!important;}
+html[data-style="golden"] td[style*="#5c7aa91f"] {background-color:color-mix(in srgb,var(--accent) 10%,transparent)!important;}
+html[data-style="golden"] .continuation-section {background:linear-gradient(112deg,#493321,#805021,#b88442);}
+html[data-style="golden"] .continuation-year {color:#efdbac;}
+html[data-style="golden"] .continuation-topline {color:#f4e7d1;}
+@media (max-width: 800px) { .nav-shell { gap: 12px; } }
+@media (max-width: 420px) { .nav-actions { gap: 5px; } .nav-actions .icon-btn { width: 36px; height: 36px; } .brand { gap: 7px; } .brand-copy { font-size: .72rem; } }
+.top-strip{transition:opacity .18s ease;}
+</style>
+
 </head>
 <body>
-  <div class="top-strip">This page is currently being updated.</div>
+  <div class="top-strip" data-light-message="2009 – Golden Hour" data-dark-message="2009 – Golden Hour after dark">2009 – Golden Hour</div>
 
   <div id="shared-header" data-title="2009 Diary"></div>
 
