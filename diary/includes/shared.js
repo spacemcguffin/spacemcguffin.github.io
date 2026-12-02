@@ -3,6 +3,10 @@
     'use strict';
     const root = document.documentElement;
     const themeKey = 'release-theme';
+    const golden = root.dataset.style === 'golden' || document.getElementById('diaryStyle')?.getAttribute('href') === 'diary-2008.css' || document.title === '2008 Diary';
+    const customStyle = golden ? 'golden' : 'vice';
+    const customSheet = golden ? 'diary-2008.css' : 'diary-2026.css';
+    const styleKey = golden ? 'diary2008-style' : 'diary-2026-style';
     try {
         const saved = localStorage.getItem(themeKey);
         if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
@@ -66,9 +70,9 @@
             palette.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">
                 <defs>
                     <linearGradient id="paletteViceGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#f4ad8b"/>
-                        <stop offset="48%" stop-color="#f49aa9"/>
-                        <stop offset="100%" stop-color="#a04c79"/>
+                        <stop offset="0%" stop-color="${golden ? '#efdbac' : '#f4ad8b'}"/>
+                        <stop offset="48%" stop-color="${golden ? '#d9ac70' : '#f49aa9'}"/>
+                        <stop offset="100%" stop-color="${golden ? '#94612b' : '#a04c79'}"/>
                     </linearGradient>
                     <linearGradient id="paletteClassicGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#9bbcff"/>
@@ -81,17 +85,17 @@
             </svg>`;
             const updateStyle = () => {
                 const classic = root.dataset.style === 'classic';
-                const label = classic ? 'Visit Vice City' : 'Switch to Classic style';
+                const label = classic ? (golden ? 'Switch to Golden Hour' : 'Visit Vice City') : 'Switch to Classic style';
                 palette.title = label;
                 palette.setAttribute('aria-label', label);
                 palette.setAttribute('aria-pressed', String(classic));
             };
             updateStyle();
             palette.addEventListener('click', () => {
-                const next = root.dataset.style === 'classic' ? 'vice' : 'classic';
-                sheet.href = next === 'classic' ? 'diary.css' : 'diary-2026.css';
+                const next = root.dataset.style === 'classic' ? customStyle : 'classic';
+                sheet.href = next === 'classic' ? 'diary.css' : customSheet;
                 root.dataset.style = next;
-                try { localStorage.setItem('diary-2026-style', next); } catch (_) {}
+                try { localStorage.setItem(styleKey, next); } catch (_) {}
                 updateStyle();
             });
             theme.before(palette);
@@ -128,14 +132,14 @@
         }
     }
 
-    // 2026 only: keep the announcement in sync with both theme toggles.
+    // Themed diary pages: keep the announcement in sync with both theme toggles.
     function initAnnouncement() {
         if (!document.getElementById('diaryStyle') || !root.hasAttribute('data-style')) return;
         const strip = document.querySelector('.top-strip');
         if (!strip) return;
         const messages = {
-            vice: { light: '2026 – Welcome to Vice City', dark: '2026 – Vice City after dark' },
-            classic: { light: '2026 – Light Mode', dark: '2026 – Dark Mode' }
+            vice: golden ? { light: '2008 – Golden Hour', dark: '2008 – Golden Hour after dark' } : { light: '2026 – Welcome to Vice City', dark: '2026 – Vice City after dark' },
+            classic: golden ? { light: '2008 – Light Mode', dark: '2008 – Dark Mode' } : { light: '2026 – Light Mode', dark: '2026 – Dark Mode' }
         };
         const message = document.createElement('span');
         const current = () => messages[root.dataset.style === 'classic' ? 'classic' : 'vice'][root.dataset.theme === 'dark' ? 'dark' : 'light'];
