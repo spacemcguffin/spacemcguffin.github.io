@@ -71,7 +71,7 @@
     <div class="profile-links">
 
       
-<button class="tinybtn" id="themeBtn" type="button">Switch to Scene Mode</button>
+<button class="tinybtn" id="themeBtn" type="button" aria-pressed="false">Switch to Scene Mode</button>
 
       
     </div>
@@ -466,6 +466,7 @@ adam and the ants, alestorm, alex day, alex warren, alfie templeman, alphaville,
   const key = "myspace_theme";
   const apply = (isScene) => {
     document.body.classList.toggle("scene", isScene);
+    btn.setAttribute("aria-pressed", String(isScene));
     btn.textContent = isScene ? "Switch to Normal Mode" : "Switch to Scene Mode";
   };
 
