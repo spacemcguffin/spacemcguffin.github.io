@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0a10">
+    <title>the notes · lewis.lc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --ink: #bfb5a8;
+            --muted: #93898e;
+            --gold: #c8aa72;
+            --ease: cubic-bezier(.25, .8, .25, 1);
+            --slide-duration: 1.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+            background: #0b090e;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 50% 34%, #15101e 0%, #100d17 34%, #0b090e 78%);
+            background-attachment: fixed;
+            color: var(--ink);
+            font-family: Fraunces, Georgia, serif;
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: #bba078;
+            color: #15101e;
+        }
+
+        /* Layout */
+        main {
+            max-width: 680px;
+            text-align: left;
+            margin: 0 auto;
+            padding: 10vh min(9vw, 64px) 10vh;
+        }
+
+        /* Heading and introduction */
+        h1 {
+            font-size: clamp(48px, 7vw, 76px);
+            line-height: 1.12;
+            letter-spacing: -.03em;
+            font-weight: 400;
+            margin: 0 0 22px;
+            color: #d9d0bd;
+            font-variation-settings: "SOFT" 30, "WONK" 0;
+        }
+
+        h1 em {
+            font-weight: 400;
+            color: #8e8289;
+        }
+
+        header p {
+            font-size: 17px;
+            font-style: italic;
+            line-height: 1.4;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Notes feed */
+        .feed { margin-top: 76px; }
+
+        .note { padding: 0 0 32px; overflow-wrap: anywhere; }
+        .note + .note {
+            border-top: 1px solid rgba(147, 137, 142, .18);
+            padding-top: 32px;
+        }
+        .note .note-date {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+            letter-spacing: .22em;
+            margin-bottom: 14px;
+        }
+        .note h2 {
+            color: var(--muted);
+            font-size: 25px;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: -.025em;
+            line-height: 1.25;
+            margin: 0 0 12px;
+        }
+        .note p {
+            font-size: 16px;
+            line-height: 1.75;
+            margin: 0 0 12px;
+        }
+        .note p:last-child { margin-bottom: 0; }
+        .note a { color: var(--gold); text-underline-offset: 4px; }
+        .note strong { font-weight: 600; }
+        .home-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: .12em;
+            text-decoration: none;
+            transition: color .85s ease;
+        }
+        .home-link::before {
+            content: '';
+            width: 22px;
+            height: 1px;
+            background: currentColor;
+            transition: width var(--slide-duration) var(--ease);
+        }
+        .home-link:is(:hover, :focus-visible) { color: var(--gold); }
+        .home-link:is(:hover, :focus-visible)::before { width: 35px; }
+        a:focus-visible { outline: 1px solid var(--gold); outline-offset: 5px; }
+        footer {
+            margin-top: 44px;
+            font-size: 12px;
+            letter-spacing: .18em;
+            color: var(--muted);
+        }
+        footer p { margin: 28px 0 0; }
+        @media (max-width: 600px) {
+            .feed { margin-top: 54px; }
+            .note p { font-size: 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .home-link, .home-link::before { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>the <em>notes</em></h1>
+            <p>passing thoughts &amp; observations.</p>
+        </header>
+
+        <section class="feed" aria-label="Notes, newest first">
+            <!-- Add new notes above this line. Titles are optional. -->
+            <article class="note">
+                <span class="note-date">3 december 2026</span>
+                <h2>little things</h2>
+                <p>A little corner of the internet for thoughts that don't quite belong anywhere else.</p>
+            </article>
+            <article class="note">
+                <span class="note-date">2 december 2026</span>
+                <p>Some things are worth writing down, even if they're only a sentence or two.</p>
+            </article>
+            <article class="note">
+                <span class="note-date">1 december 2026</span>
+                <h2>in passing</h2>
+                <p>Not everything needs to become a story. Sometimes a few words will do.</p>
+            </article>
+        </section>
+
+        <footer>
+            <a class="home-link" href="/">back to lewis.lc</a>
+            <p>lewis.lc · 2026</p>
+        </footer>
+    </main>
+</body>
+</html>
