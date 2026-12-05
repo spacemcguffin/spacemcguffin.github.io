@@ -1,0 +1,56 @@
+/* 2023 — TARDIS. Overrides only; load after shared and inline styles. */
+:root {
+ --page:#e6eef5; --surface:#f5f8fb; --surface-2:#d5e2ed; --surface-3:#c2d3e3;
+ --text:#16354d; --muted:#48647b; --line:rgba(0,55,98,.20); --border-color:var(--line);
+ --brand:#003762; --brand-dark:#00213b; --accent:#426781; --accent-ink:#fff;
+ --shadow:0 24px 70px rgba(0,33,59,.15); --hoverback-color:#d5e2ed;
+ --tardis-heading:linear-gradient(100deg,#00213b,#003762 55%,#52758f);
+ --tardis-month:linear-gradient(90deg,#a5b6c6,#d5e2ed 65%,transparent);
+ --tardis-number:#d5e2ed; --selection:#a5b6c6; --selection-ink:#00213b;
+ --diary-ui-bg:rgba(245,248,251,.9); --diary-ui-border:rgba(0,55,98,.25);
+ --diary-ui-text:var(--text); --diary-ui-muted:var(--muted); --diary-ui-focus:#003762;
+ --diary-ui-ring:rgba(0,55,98,.16); --diary-ui-hover:rgba(0,55,98,.10);
+ --diary-ui-shadow:0 8px 24px rgba(0,33,59,.10);
+}
+html[data-theme="dark"] {
+ --page:#02070d; --surface:#091b2b; --surface-2:#10283b; --surface-3:#28465e;
+ --text:#dce8f4; --muted:#a5b6c6; --line:rgba(165,182,198,.23);
+ --brand:#7192ab; --brand-dark:#a5b6c6; --accent:#a5b6c6; --accent-ink:#00213b;
+ --shadow:0 24px 70px rgba(0,0,0,.4); --hoverback-color:#10283b;
+ --tardis-heading:linear-gradient(100deg,#f0f6ff,#a5b6c6 55%,#7192ab);
+ --tardis-month:linear-gradient(90deg,#003762,#10283b 70%,transparent);
+ --tardis-number:#10283b; --selection:#7192ab; --selection-ink:#02070d;
+ --diary-ui-bg:rgba(9,27,43,.92); --diary-ui-border:rgba(165,182,198,.28);
+ --diary-ui-text:var(--text); --diary-ui-muted:var(--muted); --diary-ui-focus:#a5b6c6;
+ --diary-ui-ring:rgba(165,182,198,.2); --diary-ui-hover:rgba(165,182,198,.12);
+ --diary-ui-shadow:0 10px 30px rgba(0,0,0,.28);
+}
+body {background:radial-gradient(ellipse at 85% 0%,#c2d3e3,transparent 55rem),radial-gradient(ellipse at 0% 20%,#f1f5f9,transparent 45rem),var(--page);}
+html[data-theme="dark"] body {background:radial-gradient(ellipse at 85% 0%,#003762,transparent 55rem),radial-gradient(ellipse at 0% 20%,#00213b,transparent 45rem),var(--page);}
+::selection {background:var(--selection);color:var(--selection-ink);}
+::-moz-selection {background:var(--selection);color:var(--selection-ink);}
+.top-strip {background:linear-gradient(90deg,#00213b,#003762);}
+html[data-theme="dark"] .top-strip {background:linear-gradient(90deg,#02070d,#00213b,#003762);}
+.top-strip::after {content:"";display:inline-block;flex:0 0 15px;width:15px;height:20px;margin-left:10px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2032%22%20fill%3D%22none%22%20stroke%3D%22%23eaf2ff%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%202h4v4h-4z%20M5%206h14v3H5z%20M4%209h16v20H4z%20M2%2029h20v2H2z%20M12%2013v16%20M6%2010h12v2H6z%20M6%2014h4v5H6z%20M14%2014h4v5h-4z%20M6%2021h4v6H6z%20M14%2021h4v6h-4z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;}
+.details-column h1 {color:var(--brand-dark);padding-bottom:.14em;}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+ .details-column h1 {background:var(--tardis-heading);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+}
+.details-column h1 .release-number {color:var(--accent);-webkit-text-fill-color:var(--accent);}
+.desktop-nav a::after,.tab-list::after,.footer-grid a::after {background:linear-gradient(90deg,var(--brand),var(--accent));}
+.release-nav a,.release-nav1 a {background:var(--surface-2);}
+.release-nav a:hover,.release-nav1 a:hover {background:var(--surface-3);}
+/* Keep the original table geometry and square corners. */
+.maintable {background:var(--surface);}
+.theme-sun-core {fill:#a5b6c6;stroke:#426781;}
+.theme-sun-rays {stroke:#426781;}
+.theme-toggle::before {background:rgba(113,146,171,.16);}
+html[data-theme="dark"] .theme-toggle {background:#10283b;border-color:var(--line);}
+html[data-theme="dark"] .theme-toggle::before {background:rgba(165,182,198,.16);}
+.theme-moon {fill:#eaf2ff;stroke:#7192ab;}
+.theme-stars {stroke:#eaf2ff;}
+.album-player-kicker,.album-track.active .album-track-number {color:var(--accent);}
+.continuation-section {background:radial-gradient(circle at 76% 18%,rgba(165,182,198,.24),transparent 34%),linear-gradient(112deg,#02070d,#00213b 48%,#003762);}
+.continuation-year {color:#c2d3e3;}
+.continuation-topline {color:#d5e2ed;}
+.continuation-rule {background:rgba(213,226,237,.58);}
