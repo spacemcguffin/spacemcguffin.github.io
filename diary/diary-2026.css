@@ -1885,7 +1885,7 @@ html[data-theme="dark"] {
 
 
 /* Vice City — special 2026 title treatment */
-html[data-style="vice"] h1 {
+html h1 {
     color: #a04c79;
     background: linear-gradient(100deg, #bd623e 0%, #c45b69 30%, #ad477e 62%, #80385f 100%);
     background-clip: text;
@@ -1895,20 +1895,20 @@ html[data-style="vice"] h1 {
     padding-bottom: 0.08em;
 	
 }
-html[data-style="vice"][data-theme="dark"] h1 {
+html[data-theme="dark"] h1 {
     background-image: linear-gradient(110deg, #f4ad8b, #f49aa9 55%, #efa2c6);
 }
-html[data-style="vice"] h1 .release-number {
+html h1 .release-number {
     font-family: "Fraunces", serif;
     font-variation-settings: "SOFT" 100, "WONK" 1;
     color: var(--accent);
     -webkit-text-fill-color: var(--accent);
 }
 /* Vice City light — separate year accent and a stronger sunset gradient. */
-html[data-style="vice"]:not([data-theme="dark"]) h1 {
+html:not([data-theme="dark"]) h1 {
     background-size: 100% 100%;
 }
-html[data-style="vice"]:not([data-theme="dark"]) h1 .release-number {
+html:not([data-theme="dark"]) h1 .release-number {
     color: #80385f;
     -webkit-text-fill-color: #80385f;
 }

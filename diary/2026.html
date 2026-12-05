@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-style="vice">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,19 +15,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&display=swap" rel="stylesheet">
 
     <script>
-  // Restore independent style and appearance preferences before rendering.
+  // Restore appearance preference before rendering.
   try {
-    const style = localStorage.getItem('diary-2026-style');
     const mode = localStorage.getItem('release-theme');
-    if (style === 'classic') document.documentElement.dataset.style = style;
     if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
   } catch (_) {}
 </script>
-<link id="diaryStyle" href="diary-2026.css" rel="stylesheet" type="text/css" media="all">
-<script>
-  if (document.documentElement.dataset.style === 'classic') document.getElementById('diaryStyle').href = 'diary.css';
-</script>
-<link rel="preload" href="diary.css" as="style">
+<link href="diary-2026.css" rel="stylesheet" type="text/css" media="all">
 <link rel="preload" href="diary-2026.css" as="style">  
 	
 
@@ -242,27 +236,6 @@ html[data-theme="dark"] {
   }
 }
 
-/* Classic style overrides */
-html[data-style="classic"] { 
-  --diary-ui-bg: rgba(255,255,255,.86);
-  --diary-ui-border: rgba(80,105,145,.28);
-  --diary-ui-text: #182235;
-  --diary-ui-muted: rgba(24,34,53,.54);
-  --diary-ui-focus: #6e8ec1;
-  --diary-ui-ring: rgba(110,142,193,.18);
-  --diary-ui-hover: rgba(110,142,193,.13);
-  --diary-ui-shadow: 0 8px 24px rgba(42,57,82,.10);
- }
-html[data-style="classic"][data-theme="dark"] { 
-  --diary-ui-bg: rgba(18,24,37,.9);
-  --diary-ui-border: rgba(154,181,226,.25);
-  --diary-ui-text: rgba(244,247,255,.96);
-  --diary-ui-muted: rgba(219,228,245,.6);
-  --diary-ui-focus: #9bbcff;
-  --diary-ui-ring: rgba(130,169,255,.22);
-  --diary-ui-hover: rgba(155,188,255,.14);
-  --diary-ui-shadow: 0 10px 30px rgba(0,0,0,.28);
- }
 </style>
 
 
@@ -484,66 +457,17 @@ html[data-style="classic"][data-theme="dark"] {
   }
 }
 
-/* Classic style overrides */
-html[data-style="classic"] .continuation-section { 
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-  background:
-    radial-gradient(circle at 76% 18%, rgba(125,184,239,.24), transparent 34%),
-    linear-gradient(112deg, #173f70 0%, #245b91 48%, #4d7faf 100%);
-  color:#fff;
- }
-html[data-style="classic"] .continuation-section::after { 
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  background:
-    linear-gradient(90deg, rgba(5,28,55,.18), transparent 32%, transparent 72%, rgba(255,255,255,.035));
- }
-html[data-style="classic"] .continuation-topline { 
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:30px;
-  align-items:center;
-  font-family:"Inter",Arial,sans-serif;
-  font-size:.72rem;
-  font-weight:600;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:rgba(224,239,255,.78);
- }
-html[data-style="classic"] .continuation-rule { 
-  display:block;
-  width:100%;
-  height:1px;
-  background:rgba(224,239,255,.58);
- }
-html[data-style="classic"] .continuation-year { 
-  display:flex;
-  align-items:center;
-  width:max-content;
-  max-width:100%;
-  margin-top:.14em;
-  color:#cfe8ff;
-  text-decoration:none;
- }
 </style>
 
   <script src="/diary/includes/shared.js" defer></script>
 <style>
 :root { --diary-2026-color-0: #f49aa91f; --diary-2026-color-1: #efa2c626; --diary-2026-color-2: #d98b6866; --diary-2026-color-3: #c16b8266; --diary-2026-color-4: #c17aab66; --diary-2026-color-5: #ffd0b8; }
-html[data-style="classic"] { --diary-2026-color-0: #5c7aa91f; --diary-2026-color-1: #8a54a426; --diary-2026-color-2: #6e8ec1a1; --diary-2026-color-3: #6e8ec1a1; --diary-2026-color-4: #a66ec1a1; --diary-2026-color-5: var(--accent); }
-#styleToggle svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-#styleToggle:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 @media (max-width: 800px) { .nav-shell { gap: 12px; } }
 @media (max-width: 420px) { .nav-actions { gap: 5px; } .nav-actions .icon-btn { width: 36px; height: 36px; } .brand { gap: 7px; } .brand-copy { font-size: .72rem; } }
 </style>
 </head>
 <body>
-  <div class="top-strip">This page is currently being updated.</div>
+  <div class="top-strip" data-light-message="2026 – Welcome to Vice City" data-dark-message="2026 – Vice City after dark">2026 – Welcome to Vice City</div>
 
   <div id="shared-header" data-title="2026 Diary"></div>
 
