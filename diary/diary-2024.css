@@ -1,0 +1,60 @@
+/* 2024 — Squid Game. Load after diary.css and page-local styles. */
+:root {
+  --page:#edf6f3; --surface:#fff; --surface-2:#dcece8; --surface-3:#c5ded9;
+  --text:#203b3b; --muted:#506b6b; --line:rgba(0,118,121,.22);
+  --brand:#007679; --brand-dark:#00575b; --accent:#b91660; --accent-ink:#fff;
+  --shadow:0 24px 70px rgba(0,75,77,.14); --hoverback-color:#dceee9;
+  --sg-heading:linear-gradient(100deg,#005e63,#087f82 48%,#b91660);
+  --sg-month:linear-gradient(90deg,#b4ded7,#dceee9 65%,#f5dce8);
+  --sg-number:#d9ebe7; --sg-selection:#f6a9cc; --sg-selection-text:#42102a;
+  --diary-ui-bg:rgba(255,255,255,.86); --diary-ui-border:rgba(0,118,121,.30);
+  --diary-ui-text:var(--text); --diary-ui-muted:var(--muted); --diary-ui-focus:#007679;
+  --diary-ui-ring:rgba(0,118,121,.18); --diary-ui-hover:rgba(0,118,121,.12);
+  --diary-ui-shadow:0 8px 24px rgba(0,75,77,.10);
+  --border-color:var(--line);
+}
+html[data-theme="dark"] {
+  --page:#0b171b; --surface:#12272d; --surface-2:#19343b; --surface-3:#25474e;
+  --text:#dcebea; --muted:#a4c0c1; --line:rgba(100,182,193,.22);
+  --brand:#087b80; --brand-dark:#239c9e; --accent:#ff78ae; --accent-ink:#10191c;
+  --shadow:0 24px 70px rgba(0,0,0,.4); --hoverback-color:#19383e;
+  --sg-heading:linear-gradient(100deg,#a2e0df,#64b6c1 48%,#ff78ae);
+  --sg-month:linear-gradient(90deg,#164c55,#19343b 65%,#482039);
+  --sg-number:#18353b; --sg-selection:#b9256c; --sg-selection-text:#fff;
+  --diary-ui-bg:rgba(18,39,45,.92); --diary-ui-border:rgba(100,182,193,.30);
+  --diary-ui-text:var(--text); --diary-ui-muted:var(--muted); --diary-ui-focus:#64b6c1;
+  --diary-ui-ring:rgba(100,182,193,.22); --diary-ui-hover:rgba(100,182,193,.14);
+  --diary-ui-shadow:0 10px 30px rgba(0,0,0,.28);
+}
+body {background:radial-gradient(ellipse at 8% 0%,#cce9e1 0%,transparent 55rem),radial-gradient(ellipse at 100% 15%,#f7dce8 0%,transparent 42rem),var(--page);}
+html[data-theme="dark"] body {background:radial-gradient(ellipse at 8% 0%,#153e45 0%,transparent 55rem),radial-gradient(ellipse at 100% 15%,#32172a 0%,transparent 42rem),var(--page);}
+::selection {background:var(--sg-selection);color:var(--sg-selection-text);}
+::-moz-selection {background:var(--sg-selection);color:var(--sg-selection-text);}
+.top-strip {background:linear-gradient(100deg,#00565d,#007679 55%,#9e205b);}
+.top-strip::after {content:'○ △ □';margin-left:12px;letter-spacing:.18em;color:#ffd0e4;}
+.details-column h1 {color:var(--brand-dark);padding-bottom:.12em;}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+ .details-column h1 {background:var(--sg-heading);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+}
+.details-column h1 .release-number {color:var(--accent);-webkit-text-fill-color:var(--accent);}
+.desktop-nav a::after,.tab-button.active::after,.footer-grid a::after {background:linear-gradient(90deg,#239c9e,#ed1677);}
+.release-nav a,.release-nav1 a {background:var(--surface-2);border:1px solid var(--line);}
+.release-nav a:hover,.release-nav1 a:hover {background:var(--surface-3);}
+.maintable {background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.maintable td[colspan="2"] {background-image:var(--sg-month);}
+.maintable .month {font-weight:650;}
+.maintable td.entry-number {background-color:var(--sg-number);}
+.album-player-kicker,.album-track.active .album-track-number {color:var(--accent);}
+.theme-sun-core {fill:#f43e83;stroke:#b91660;}
+.theme-sun-rays,.theme-icon-sun {stroke:#b91660;color:#b91660;}
+.theme-icon-sun circle {fill:#f43e83;}
+.theme-toggle::before {background:rgba(244,62,131,.12);}
+html[data-theme="dark"] .theme-toggle {background:#17353b;border-color:var(--line);}
+html[data-theme="dark"] .theme-toggle::before {background:rgba(100,182,193,.18);}
+.theme-moon,.theme-icon-moon > path:first-child {fill:#a2e0df;stroke:#64b6c1;}
+.theme-stars,.theme-icon-moon {color:#a2e0df;stroke:#a2e0df;}
+footer,.toast {background:#0d292e;}
+.continuation-section {background:radial-gradient(circle at 76% 18%,rgba(100,182,193,.24),transparent 34%),linear-gradient(112deg,#073d46,#08636a 48%,#86204f);}
+.continuation-year {color:#ffd0e4;}
+.continuation-topline {color:#d1efeb;}
+.continuation-rule {background:rgba(209,239,235,.58);}
