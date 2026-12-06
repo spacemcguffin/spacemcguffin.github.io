@@ -37,6 +37,10 @@
 
 
 
+* {
+    cursor: url('https://richardnyxon.com/i/cursor.png'), auto;
+}
+
 *::selection {
     color: var(--text-color-invert);
     background-color: var(--accent);
@@ -48,6 +52,7 @@
 }
 
 html {
+    scroll-behavior: smooth;
     height: 100%;
 }
 
@@ -443,17 +448,16 @@ div.categories {
     max-height: 250px;
 }
 
-.float-images a:has(img), .float-images .invert-photos a:has(img):nth-of-type(2n) {
+.float-images a.float-left:has(img) {
     max-width: 250px;
     float: left;
-    margin: 0;
-    margin-right: 1em;
+    margin: 0 1em 0 0;
 }
 
-.float-images a:has(img):nth-of-type(2n), .float-images .invert-photos a:has(img) {
+.float-images a.float-right:has(img) {
+    max-width: 250px;
     float: right;
-    margin-left: 1em;
-    margin-right: 0; 
+    margin: 0 0 0 1em;
 }
 
 .mood {
@@ -698,7 +702,7 @@ article.media > h2 {
         max-width: 100%;
     }
 
-    #journal > article > a:has(img), #journal > article > a:has(img):nth-of-type(2n) {
+    #journal > article > a.float-left:has(img), #journal > article > a.float-right:has(img) {
         margin: 1em;
     }
     
@@ -760,4 +764,11 @@ article.media > h2 {
 /* Template-only safeguards */
 article {display: flow-root;}
 #pfp {object-fit: contain;}
-@media (max-width: 480px) { #journal > article > a:has(img) {max-width: 42%; margin: 0 10px 8px 0;} #journal > article > a:has(img):nth-of-type(2n) {margin: 0 0 8px 10px;} h2 {overflow-wrap:anywhere;} }
+@media (max-width: 480px) {
+    #journal > article > a.float-left:has(img) {max-width: 42%; margin: 0 10px 8px 0;}
+    #journal > article > a.float-right:has(img) {max-width: 42%; margin: 0 0 8px 10px;}
+    h2 {overflow-wrap: anywhere;}
+}
+@media (prefers-reduced-motion: reduce) {
+    html {scroll-behavior: auto;}
+}
