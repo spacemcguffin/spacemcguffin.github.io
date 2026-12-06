@@ -14,10 +14,13 @@ main { width: min(88%, 1250px); display: grid; grid-template-columns: 1.05fr 1fr
 .hero { display: block; width: 100%; max-width: 550px; margin: auto; height: auto; mix-blend-mode: lighten; }
 h1 { font-size: clamp(32px,3.6vw,58px); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; margin: 0 0 32px; }
 nav { display: flex; flex-wrap: wrap; gap: 12px; }
-nav a { display: inline-flex; align-items: center; gap: 9px; border: 2px solid currentColor; border-radius: 999px; padding: 13px 23px; color: inherit; text-decoration: none; font-size: clamp(16px,1.4vw,21px); font-weight: 600; transition: background .2s,color .2s; }
-nav a:hover, nav a:focus-visible { background: #f8f6fa; color: #0a070e; }
+nav a { display: inline-flex; align-items: center; gap: 9px; border: 2px solid currentColor; border-radius: 999px; padding: 13px 23px; color: inherit; text-decoration: none; font-size: clamp(16px,1.4vw,21px); font-weight: 600; position: relative; isolation: isolate; overflow: hidden; transition: border-color .3s ease; }
+nav a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(#10091b35,#10091b35), url("nebula.webp") center / cover; opacity: 0; transition: opacity .3s ease; }
+nav a:hover, nav a:focus-visible { border-color: transparent; }
+nav a:hover::before, nav a:focus-visible::before { opacity: 1; }
+nav a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 @media (max-width: 760px) { main { grid-template-columns: 1fr; text-align: center; gap: 24px; padding: 36px 0; } .hero { max-width: 330px; width: 80%; } nav { justify-content: center; } h1 { margin-bottom: 24px; } }
-@media (prefers-reduced-motion: reduce) { nav a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { nav a, nav a::before { transition: none; } }
 </style>
 </head>
 <body>
