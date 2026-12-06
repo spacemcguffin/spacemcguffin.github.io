@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 – Page Not Found | lewis.lc</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #19151f;
+      background-image:
+        radial-gradient(ellipse at 50% 43%, rgba(160, 76, 121, .15), transparent 48%),
+        linear-gradient(155deg, #382138, #19151f 52%, #292039);
+      background-attachment: fixed; color: #f8f6fa; font-family: Inter, Arial, sans-serif; }
+main { width: min(88%, 1250px); display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(32px,5vw,80px); padding: 48px 0; }
+.hero { display: block; width: 100%; max-width: 550px; margin: auto; height: auto; }
+.error-code { display: block; font-size: clamp(64px, 8vw, 112px); line-height: 1; letter-spacing: -.075em; color: #f4ad8b; margin-bottom: 14px; font-weight: 700; }
+.message { color: #d5c5d3; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.6; margin: -12px 0 28px; max-width: 440px; }
+h1 { font-size: clamp(32px,3.6vw,58px); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; margin: 0 0 32px; }
+nav { display: flex; flex-wrap: wrap; gap: 12px; }
+nav a { display: inline-flex; align-items: center; gap: 9px; border: 2px solid currentColor; border-radius: 999px; padding: 13px 23px; color: inherit; text-decoration: none; font-size: clamp(16px,1.4vw,21px); font-weight: 600; position: relative; isolation: isolate; overflow: hidden; transition: border-color .3s ease; }
+nav a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(#10091b35,#10091b35), url("/404-assets/nebula.webp") center / cover; opacity: 0; transition: opacity .3s ease; }
+nav a:hover, nav a:focus-visible { border-color: transparent; }
+nav a:hover::before, nav a:focus-visible::before { opacity: 1; }
+nav a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; text-align: center; gap: 24px; padding: 36px 0; } .hero { max-width: 330px; width: 80%; } nav { justify-content: center; } .message { margin-inline: auto; } h1 { margin-bottom: 24px; } }
+@media (prefers-reduced-motion: reduce) { nav a, nav a::before { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="hero" src="/404-assets/hero.webp" alt="Illustrated character placeholder" width="1030" height="985">
+  <section>
+    <h1><span class="error-code">404.</span>Page not found.</h1>
+    <p class="message">Well, this is awkward. The page you’re looking for seems to have disappeared.</p>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/diary/">Diary</a>
+      <a href="/notes/">Notes</a>
+    </nav>
+  </section>
+</main>
+</body>
+</html>
