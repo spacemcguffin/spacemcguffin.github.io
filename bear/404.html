@@ -27,12 +27,31 @@ nav a:hover, nav a:focus-visible { border-color: transparent; }
 nav a:hover::before, nav a:focus-visible::before { opacity: 1; }
 nav a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 @media (max-width: 760px) { main { grid-template-columns: 1fr; text-align: center; gap: 24px; padding: 36px 0; } .hero { max-width: 330px; width: 80%; } nav { justify-content: center; } .message { margin-inline: auto; } h1 { margin-bottom: 24px; } }
-@media (prefers-reduced-motion: reduce) { nav a, nav a::before { transition: none; } }
+/* Staggered entrance, matching the homepage */
+.hero, h1, .message, nav {
+    animation: arrive 2.8s cubic-bezier(.16, 1, .3, 1) both;
+}
+.hero { animation-delay: .15s; }
+h1 { animation-delay: .45s; }
+.message { animation-delay: .85s; }
+nav { animation-delay: 1.25s; }
+@keyframes arrive {
+    from { opacity: 0; transform: translateY(16px); filter: blur(5px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero, h1, .message, nav { animation: none; }
+    nav a, nav a::before { transition: none; }
+}
+    ::selection {
+      background: #eaa0bd;
+      color: #352632;
+    }
 </style>
 </head>
 <body>
 <main>
-  <img class="hero" src="hero.webp" alt="Illustrated character placeholder" width="1030" height="985">
+  <img class="hero" src="/404-assets/hero.webp" alt="Illustrated character placeholder" width="1030" height="985">
   <section>
     <h1><span class="error-code">404.</span>Page not found.</h1>
     <p class="message">Well, this is awkward. The page you’re looking for seems to have disappeared.</p>
