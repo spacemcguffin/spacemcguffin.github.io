@@ -22,7 +22,7 @@ main { width: min(88%, 1250px); display: grid; grid-template-columns: 1.05fr 1fr
 h1 { font-size: clamp(32px,3.6vw,58px); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; margin: 0 0 32px; }
 nav { display: flex; flex-wrap: wrap; gap: 12px; }
 nav a { display: inline-flex; align-items: center; gap: 9px; border: 2px solid currentColor; border-radius: 999px; padding: 13px 23px; color: inherit; text-decoration: none; font-size: clamp(16px,1.4vw,21px); font-weight: 600; position: relative; isolation: isolate; overflow: hidden; transition: border-color .3s ease; }
-nav a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(#10091b35,#10091b35), url("/404-assets/nebula.webp") center / cover; opacity: 0; transition: opacity .3s ease; }
+nav a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(#10091b35,#10091b35), url("nebula.webp") center / cover; opacity: 0; transition: opacity .3s ease; }
 nav a:hover, nav a:focus-visible { border-color: transparent; }
 nav a:hover::before, nav a:focus-visible::before { opacity: 1; }
 nav a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
@@ -70,7 +70,7 @@ nav { animation-delay: 1.25s; }
 </head>
 <body>
 <main>
-  <img class="hero" src="/404-assets/hero.webp" alt="Illustrated character placeholder" width="1030" height="985">
+  <img class="hero" src="hero.webp" width="1030" height="985">
   <section>
     <h1><span class="error-code">404.</span><span class="error-title">Page not found.</span></h1>
     <p class="message">Well, this is awkward. The page you’re looking for seems to have disappeared.</p>
