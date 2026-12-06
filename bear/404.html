@@ -43,6 +43,25 @@ nav { animation-delay: 1.25s; }
     .hero, h1, .message, nav { animation: none; }
     nav a, nav a::before { transition: none; }
 }
+/* Homepage sunset gradient, fitted to each line of text. */
+.error-code, .error-title {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding: .04em .08em .08em;
+    margin-left: -.08em;
+    color: #f4ad8b;
+    background: linear-gradient(90deg, #f4ad8b, #f49aa9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+@media (max-width: 760px) {
+    .error-code, .error-title { margin-inline: auto; }
+}
+.error-code::selection, .error-title::selection {
+    -webkit-text-fill-color: #352632;
+}
     ::selection {
       background: #eaa0bd;
       color: #352632;
@@ -51,9 +70,9 @@ nav { animation-delay: 1.25s; }
 </head>
 <body>
 <main>
-  <img class="hero" src="hero.webp" width="1030" height="985">
+  <img class="hero" src="/404-assets/hero.webp" alt="Illustrated character placeholder" width="1030" height="985">
   <section>
-    <h1><span class="error-code">404.</span>Page not found.</h1>
+    <h1><span class="error-code">404.</span><span class="error-title">Page not found.</span></h1>
     <p class="message">Well, this is awkward. The page you’re looking for seems to have disappeared.</p>
     <nav aria-label="Main navigation">
       <a href="/">Home</a>
