@@ -37,8 +37,15 @@ for p in posts:
         used.add(candidate)
     p['url'] = '/blog/' + '/'.join(quote(s, safe='') for s in urls[p['id']].split('/')) + '/'
 
-def adjacent(p, label):
-    return f'<a href="{escape(p["url"])}">{label}<br>{escape(p["title"])}</a>' if p else '<span></span>'
+def adjacent(p, direction):
+    if not p:
+        return ''
+    older = direction == 'prev'
+    label = 'Previous entry' if older else 'Next entry'
+    path = 'm15 18-6-6 6-6' if older else 'm9 18 6-6-6-6'
+    icon = f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg>'
+    text = f'<span><small>{label}</small><strong>{escape(p["title"])}</strong></span>'
+    return f'<a class="neighbor {direction}" rel="{direction}" href="{escape(p["url"])}">' + (icon + text if older else text + icon) + '</a>'
 
 template = (root / 'post-template.html').read_text(encoding='utf-8')
 articles = []
@@ -47,7 +54,7 @@ for i, p in enumerate(posts):
     if p['time']:
         stamp += ' · ' + datetime.strptime(p['time'], '%H:%M').strftime('%I:%M%p').lstrip('0').lower()
     desc = ' '.join(bleach.clean(p['body'], tags=[], strip=True).split())[:180]
-    values = dict(TITLE=escape(p['title']), URL='https://lewis.lc'+escape(p['url']), DESC=escape(html.unescape(desc)), DATE=escape(stamp), BODY=p['body'], PREV=adjacent(posts[i+1] if i+1<len(posts) else None,'‹ Older entry'), NEXT=adjacent(posts[i-1] if i else None,'Newer entry ›'))
+    values = dict(TITLE=escape(p['title']), URL='https://lewis.lc'+escape(p['url']), DESC=escape(html.unescape(desc)), DATE=escape(stamp), BODY=p['body'], PREV=adjacent(posts[i+1] if i+1<len(posts) else None,'prev'), NEXT=adjacent(posts[i-1] if i else None,'next'))
     target = root / urls[p['id']] / 'index.html'
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(re.sub(r'@@([A-Z]+)@@', lambda m: values[m[1]], template), encoding='utf-8')
