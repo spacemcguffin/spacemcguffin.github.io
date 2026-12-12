@@ -36,10 +36,17 @@
     a:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outline-offset: 5px; }
     header { padding: 0 0 24px; }
     h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 400; background: var(--sunset); background-clip: text; color: transparent; width: fit-content; letter-spacing: -.03em; }
-    h1 { font-size: clamp(54px, 9vw, 84px); line-height: 1.12; margin: 0 0 22px; font-variation-settings: 'SOFT' 30, 'WONK' 0; }
-    h2 { font-size: 21px; font-style: italic; margin: 0 0 15px; font-variation-settings: 'SOFT' 100, 'WONK' 0; }
+    h1 { font-size: clamp(54px, 9vw, 84px); line-height: 1.12; margin: 0 0 22px; font-variation-settings: 'SOFT' 100, 'WONK' 0; }
+    h2 { font-size: 22px; font-style: italic; margin: 0 0 15px; font-variation-settings: 'SOFT' 100, 'WONK' 0; }
     .rotator { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px; min-height: 72px; }
-    .intro { font: 400 clamp(20px, 4vw, 28px)/1.5 Fraunces, Georgia, serif; color: var(--muted); margin: 0; }
+  
+    .intro { 
+      font: 400 clamp(20px, 4vw, 23px) / 1.5 Fraunces, Georgia, serif;
+    color: var(--muted);
+    margin: 0;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+           }
+  
     .changing { color: var(--accent); filter: blur(.65px); text-shadow: 0 0 12px #efa2c644; overflow-wrap: anywhere; }
     .rotator.is-paused .changing { filter: none; }
     .pause { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: color .3s, border-color .3s; }
@@ -75,16 +82,16 @@
 <header><h1>about <em>me.</em></h1><div class="rotator"><p class="intro">Lewis is <span class="changing" id="changeText" aria-hidden="true">a work in progress</span><span id="accessiblePhrase" class="sr-only">a work in progress</span>...</p><button class="pause" id="pause" type="button" aria-label="Pause animated text" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pauseIcon" d="M7 5h4v14H7z M14 5h4v14h-4z"/><path id="playIcon" d="M8 5v14l11-7z" hidden/></svg></button></div></header>
 <!-- Edit these paragraphs to make the page your own. -->
 <div class="details">
-<section><h2>about the webmaster</h2><p>I'm Lewis. A nostalgic soul with a soft spot for the old internet, music and collecting memories. Always tinkering with something, usually on a computer.</p></section>
-<section><h2>about the site</h2><p>lewis.lc is my little corner of the internet. A home for thoughts, memories, ramblings and whatever else I feel like putting here.</p><p>Made by hand, forever a work in progress.</p></section>
+<section><h2>about the webmaster</h2><p>90s kid. Aquarius, introvert, night owl. Northerner.</p><p>Writer, nerd, nostalgic idiot. Eclectic taste in music.</p></section>
+<section><h2>about the site</h2><p>A place for me to screw about with HTML, share thoughts, and escape the real world.</p></section>
 </div>
 <footer><a class="home-link" href="/">back home</a></footer>
 </article>
 </main>
 <script>
 // Edit this list to customise the animation.
-const phrases=['a work in progress','lost in the static','a digital archivist','perpetually nostalgic','a relic of the old internet','a walking contradiction','somewhere in the 2000s','a collector of memories','an unfinished story','a human, allegedly','powered by music','somewhere in Vice City','a spacetime anomaly','emotionally buffering','a glitch in the matrix','a pocket universe','stuck between eras','perpetually under construction','still figuring it out'];
-const speed = 100;
+const phrases=['a work in progress','lost in the static','a digital archivist','perpetually nostalgic','a relic of the old internet','a walking contradiction','somewhere in the 2000s','a collector of memories','an unfinished story','a human, allegedly','powered by music','somewhere in Vice City','a space-time anomaly','emotionally buffering','a glitch in the matrix','perpetually under construction','still figuring it out', 'a doctor who fan', ];
+const speed = 50;
 const elem = document.getElementById('changeText');
 const button = document.getElementById('pause');
 const pauseIcon = document.getElementById('pauseIcon');
