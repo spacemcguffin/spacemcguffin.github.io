@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19151f">
+<title>about · lewis.lc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400,0..100,0;1,9..144,400,0..100,0&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        color-scheme: dark;
+        --ink: #f3e6ef;
+        --muted: #c0a9bc;
+        --accent: #efa2c6;
+        --line: rgba(128, 81, 110, .48);
+        --sunset: linear-gradient(110deg, #f4ad8b, #f49aa9 55%, #efa2c6);
+    }
+    * { box-sizing: border-box; }
+    html { background: #19151f; scrollbar-color: #a04c79 #19151f; scrollbar-width: thin; }
+    body {
+        margin: 0;
+        min-height: 100svh;
+        background: radial-gradient(ellipse at 50% 43%, #a04c7926, transparent 48%),
+                    linear-gradient(155deg, #382138, #19151f 52%, #292039);
+        background-attachment: fixed;
+        color: var(--ink);
+        font-family: Inter, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: #eaa0bd; color: #352632; }
+    main { width: min(84%, 620px); margin: auto; padding: clamp(40px, 10vh, 100px) 0 70px; }
+    a { color: var(--muted); text-decoration: none; transition: color .3s; }
+    a:hover, a:focus-visible { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outline-offset: 5px; }
+    header { padding: 0 0 24px; }
+    h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 400; background: var(--sunset); background-clip: text; color: transparent; width: fit-content; letter-spacing: -.03em; }
+    h1 { font-size: clamp(54px, 9vw, 84px); line-height: 1.12; margin: 0 0 22px; font-variation-settings: 'SOFT' 30, 'WONK' 0; }
+    h2 { font-size: 21px; font-style: italic; margin: 0 0 15px; font-variation-settings: 'SOFT' 100, 'WONK' 0; }
+    .rotator { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px; min-height: 72px; }
+    .intro { font: 400 clamp(20px, 4vw, 28px)/1.5 Fraunces, Georgia, serif; color: var(--muted); margin: 0; }
+    .changing { color: var(--accent); filter: blur(.65px); text-shadow: 0 0 12px #efa2c644; overflow-wrap: anywhere; }
+    .rotator.is-paused .changing { filter: none; }
+    .pause { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: color .3s, border-color .3s; }
+    .pause:hover { color: var(--accent); border-color: var(--accent); }
+    .pause svg { width: 16px; height: 16px; fill: currentColor; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .details { display: grid; grid-template-columns: 1fr; gap: 28px; padding-top: 12px; }
+    section p { font-size: 14.5px; line-height: 1.75; color: #d5c5d3; margin: 0 0 14px; }
+    section p:last-child { margin-bottom: 0; }
+    footer { margin-top: 44px; }
+    .home-link { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .12em; }
+    .home-link::before { content: ''; width: 22px; height: 1px; background: var(--sunset); transition: width 1.3s cubic-bezier(.25,.8,.25,1); }
+    .home-link:hover::before { width: 35px; }
+    header, .details, footer { animation: arrive 2.8s cubic-bezier(.16,1,.3,1) both; }
+    header { animation-delay: .15s; }
+    .details { animation-delay: .45s; }
+    footer { animation-delay: .7s; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(16px); filter: blur(5px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    @media (max-width: 600px) {
+        .details { grid-template-columns: 1fr; gap: 28px; }
+        
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before { animation: none !important; transition: none !important; }
+        .changing { filter: none; }
+    }
+</style>
+</head>
+<body>
+<main>
+<article>
+<header><h1>about <em>me.</em></h1><div class="rotator"><p class="intro">Lewis is <span class="changing" id="changeText" aria-hidden="true">a work in progress</span><span id="accessiblePhrase" class="sr-only">a work in progress</span>...</p><button class="pause" id="pause" type="button" aria-label="Pause animated text" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pauseIcon" d="M7 5h4v14H7z M14 5h4v14h-4z"/><path id="playIcon" d="M8 5v14l11-7z" hidden/></svg></button></div></header>
+<!-- Edit these paragraphs to make the page your own. -->
+<div class="details">
+<section><h2>about the webmaster</h2><p>I'm Lewis. A nostalgic soul with a soft spot for the old internet, music and collecting memories. Always tinkering with something, usually on a computer.</p></section>
+<section><h2>about the site</h2><p>lewis.lc is my little corner of the internet. A home for thoughts, memories, ramblings and whatever else I feel like putting here.</p><p>Made by hand, forever a work in progress.</p></section>
+</div>
+<footer><a class="home-link" href="/">back home</a></footer>
+</article>
+</main>
+<script>
+// Edit this list to customise the animation.
+const phrases=['a work in progress','lost in the static','a digital archivist','perpetually nostalgic','a relic of the old internet','a walking contradiction','somewhere in the 2000s','a collector of memories','an unfinished story','a human, allegedly','powered by music','somewhere in Vice City','a spacetime anomaly','emotionally buffering','a glitch in the matrix','a pocket universe','stuck between eras','perpetually under construction','still figuring it out'];
+const speed = 100;
+const elem = document.getElementById('changeText');
+const button = document.getElementById('pause');
+const pauseIcon = document.getElementById('pauseIcon');
+const playIcon = document.getElementById('playIcon');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let counter = 0;
+let timer = null;
+
+function updateControl(playing) {
+    pauseIcon.toggleAttribute('hidden', !playing);
+    playIcon.toggleAttribute('hidden', playing);
+    button.setAttribute('aria-label', playing ? 'Pause animated text' : 'Play animated text');
+    button.title = playing ? 'Pause' : 'Play';
+    button.closest('.rotator').classList.toggle('is-paused', !playing);
+}
+function stop() {
+    clearInterval(timer);
+    timer = null;
+    updateControl(false);
+}
+function start() {
+    if (timer !== null) return;
+    timer = setInterval(() => {
+        counter = (counter + 1) % phrases.length;
+        elem.textContent = phrases[counter];
+    }, speed);
+    updateControl(true);
+}
+button.hidden = false;
+button.addEventListener('click', () => timer === null ? start() : stop());
+if (motion.matches) stop(); else start();
+motion.addEventListener('change', event => { if (event.matches) stop(); });
+</script>
+</body>
+</html>
