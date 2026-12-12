@@ -7,7 +7,7 @@ for p in sorted((root/'posts').glob('*.md'),reverse=True):
     m=re.match(r'^---\n(.*?)\n---\n(.*)$',p.read_text(encoding='utf-8'),re.S)
     if not m: continue
     meta=dict(line.split(': ',1) for line in m[1].splitlines() if ': ' in line)
-    title=json.loads(meta['title']); date=meta['date']; content=bleach.clean(markdown.markdown(m[2]),tags=['p','h1','h2','h3','h4','strong','em','a','img','ul','ol','li','blockquote','pre','code','hr','br'],attributes={'a':['href','title'],'img':['src','alt','title']},strip=True)
+    title=json.loads(meta['title']); date=meta['date']; content=bleach.clean(markdown.markdown(m[2]),tags=['p','h1','h2','h3','h4','strong','em','a','img','ul','ol','li','blockquote','pre','code','hr','br','u','del','s','strike'],attributes={'a':['href','title'],'img':['src','alt','title']},strip=True)
     from datetime import date as Date
     Date.fromisoformat(date)
     time=meta.get("time", "").strip().strip('"\'')
