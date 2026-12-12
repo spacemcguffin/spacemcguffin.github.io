@@ -9,9 +9,6 @@
    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 	 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,ROND@1..144,-10..0,25..151,1..1000,0..100&display=swap" rel="stylesheet">
 
-
-	
-  
  <style>
  :root {
       --page: #faf5f8;
@@ -22,13 +19,9 @@
       --muted: #796474;
       --line: rgba(160,76,121,.22);
       --brand: #a04c79;
-      --brand-dark: #80385f;
+
       --accent: #a04c79;
-      --accent-ink: #352632;
-      --shadow: 0 24px 70px rgba(40, 33, 28, .14);
-      --radius: 20px;
-      --header-height: 78px;
-      --hoverback-color: #f4e0e7;
+
     }
  html[data-theme="dark"] {
       --page: #19151f;
@@ -39,26 +32,22 @@
       --muted: #c0a9bc;
       --line: rgba(244,154,169,.22);
       --brand: #a04c79;
-      --brand-dark: #b75b8c;
+
       --accent: #efa2c6;
-      --accent-ink: #352632;
-      --shadow: 0 24px 70px rgba(0, 0, 0, .40);
-      --hoverback-color: #2d2235;
+
     }
 *{box-sizing:border-box}
-body{margin:0;background:var(--surface);color:var(--text);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;background:var(--surface);color:var(--text);font:15px/1.6 "Inter",system-ui,sans-serif}
 button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 a{color:inherit;text-decoration:none}
- .app{display:grid;grid-template-columns:248px minmax(0,1fr);height:100dvh;overflow:hidden}
+ .app{display:grid;grid-template-columns:330px minmax(0,1fr);height:100dvh;overflow:hidden}
 aside{background:var(--page);display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
-.banner{height:74px;background:linear-gradient(115deg,#382138,#a04c79 55%,#f4ad8b);flex-shrink:0}
-.profile{padding:0 16px 14px}
+.banner{flex-shrink:0}
+
 .avatar{display:grid;place-items:center;border-radius:50%;background:var(--brand);color:white;font-weight:750;letter-spacing:-1px;width:40px;height:40px;flex:none}
-.profile .avatar{width:58px;height:58px;border:5px solid var(--page);margin-top:-29px;font-size:22px}
-.profile h2{font-size:18px;margin:5px 0 0}
-.profile p{font-size:13px;color:var(--muted);margin:3px 0}
+
 .nav{overflow:auto;padding:0 8px 12px;flex:1;scrollbar-width:thin;scrollbar-color:var(--surface-3) transparent}
 .section{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;padding:14px 8px 5px}
 .channel,.year{display:flex;align-items:center;width:100%;gap:8px;text-align:left;padding:5px 8px;border-radius:5px;color:var(--muted);font-size:14px;min-height:32px}
@@ -71,7 +60,7 @@ details summary::-webkit-details-marker{display:none}
 .year:before{content:'›';font-size:18px}
 details[open] .year:before{transform:rotate(90deg)}
 .main{display:flex;flex-direction:column;min-width:0;min-height:0}
-header{height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);box-shadow:0 1px 3px #0001}
+header{height:60px;flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line);box-shadow:0 1px 3px #0001}
 header h1{font-size:17px;margin:0;white-space:nowrap}
 header .meta{font-size:13px;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
 #feed{overflow:auto;flex:1;padding:12px 0 40px;scrollbar-width:thin;scrollbar-color:var(--surface-3) transparent}
@@ -80,10 +69,9 @@ header .meta{font-size:13px;color:var(--muted);border-left:1px solid var(--line)
 @media(max-width:700px){.entry-divider{margin-inline:14px}}
 .byline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .time{font-size:12px;color:var(--gold);font-weight:400}
-.post h2{font-size:21px;line-height:1.25;color:var(--accent);margin:4px 0 8px;letter-spacing:-.35px}
+
 .body{max-width:900px;overflow-wrap:anywhere}
-.body p{margin:0 0 10px}
-.body h3{font-size:15px;color:var(--muted)}
+.body p{margin:0 0 12px}
 .empty{padding:40px;color:var(--muted)}
 .menu{display:none}
 .overlay{display:none}
@@ -97,29 +85,27 @@ header{padding:0 12px;gap:8px}
 header .meta{display:none}
 .post{padding:8px 14px;gap:10px;grid-template-columns:34px minmax(0,1fr)}
 .post img.avatar{width:34px;height:34px}
-.post h2{font-size:19px}
+
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}
 }
 
 /* Typography adapted from diary-2026.css */
-body{font-family:"Inter",system-ui,sans-serif;font-size:15px;line-height:1.6}
+
 header h1,.profile h2,.channel,.year,.section{font-family:"Inter",sans-serif}
 header h1{font-weight:600}
-.profile h2{font-weight:600}
+
 .channel,.year{font-weight:500}
-.channel.active{font-weight:600}
-.avatar{font-family:"Oswald","Inter",sans-serif;font-weight:700;letter-spacing:0}
-.post h2{	font-family: 'Google Sans Flex', sans-serif;font-weight:550;font-size:clamp(21px,2.2vw,28px);line-height:1.15;letter-spacing:-.02em;margin:5px 0 10px}
+
+.post .entry-heading{color:var(--accent);padding-bottom:.08em;font-family: 'Google Sans Flex', sans-serif;font-weight:550;font-size:clamp(21px,2.2vw,28px);line-height:1.15;letter-spacing:-.02em;margin:5px 0 10px}
 .body em,.body i{font-family:inherit;font-style:italic}
 .body strong,.body b{font-weight:600}
-.body p{margin-bottom:12px}
+
 .time,.count{font-variant-numeric:tabular-nums}
 
 :root{--gold:#946019;--gold-fill:#f7d88e;--search-bg:#fffaf0}
 html[data-theme="dark"]{--gold:#f7c85c;--gold-fill:#f7c85c;--search-bg:#19151f}
-.banner{background:linear-gradient(115deg,#382138 0%,#a04c79 40%,#efa2c6 70%,#f7c85c 100%)}
-header{height:60px}
+
 .searchbox{margin-left:auto;display:flex;align-items:center;gap:8px;width:clamp(145px,25vw,320px);background:var(--search-bg);border:1px solid var(--gold);border-radius:7px;padding:0 10px;box-shadow:0 2px 8px #0001}
 .searchbox:focus-within{outline:2px solid var(--gold);outline-offset:2px}
 .searchbox svg{width:17px;height:17px;fill:none;stroke:var(--gold);stroke-width:2;flex:none}
@@ -127,21 +113,21 @@ header{height:60px}
 .searchbox input::placeholder{color:var(--muted);opacity:1}
 :root{--title-gradient:linear-gradient(100deg,#bd623e,#c45b69 30%,#ad477e 62%,#80385f)}
 html[data-theme=dark]{--title-gradient:linear-gradient(110deg,#f4ad8b,#f49aa9 55%,#efa2c6)}
-.app{grid-template-columns:330px minmax(0,1fr)}
+
 .channel svg,#theme svg,.menu svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .channel .entry-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .channel.active{box-shadow:inset 2px 0 var(--gold)}
 .channel.active .entry-chevron{color:var(--gold)}
 .entry-list{padding-left:12px}
 .year{font-weight:650}
-.post h2{color:var(--accent);padding-bottom:.08em}
-.post h2 .title-text {
+
+.post .entry-heading .title-text {
   background: var(--title-gradient);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.post h2 mark{color:#352632;-webkit-text-fill-color:#352632}
+.post .entry-heading mark{color:#352632;-webkit-text-fill-color:#352632}
 mark{background:#f7c85c;color:#352632;border-radius:3px;padding:0 1px}
 .post img{max-width:100%;height:auto}
 .post img.avatar{width:40px;height:40px;border-radius:0;object-fit:cover;background:transparent;box-shadow:none}
@@ -256,10 +242,28 @@ html[data-theme="dark"] .banner{background:linear-gradient(115deg,#24182e 0%,#48
 #feed,.nav{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){#feed,.nav{scroll-behavior:auto}}
 
-.channel.missing{opacity:.55}.channel.missing:hover,.channel.missing.active{opacity:1}
-.entry-missing{font-size:12px;color:var(--muted);opacity:.75;font-style:italic;margin:6px 0 0;}
+/* Rich text within entries */
+.post .body h2 {
+    font-size: clamp(19px, 1.8vw, 23px);
+    font-weight: 550;
+    color: var(--accent);
+    margin: 24px 0 10px;
+    letter-spacing: -.02em;
+}
+.post .body h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 20px 0 8px;
+}
+.post .body hr {
+    border: 0;
+    height: 1px;
+    background: var(--line);
+    margin: 24px 0;
+}
 </style></head><body><div class="app"><aside><div class="banner"></div><div class="profile"><img class="avatar" src="https://lewis.lc/images/user.png" alt="Lewis"><h2>Lewis</h2><p>Personal blog</p><p>A little corner of the internet.</p></div><nav class="nav"><a class="channel" href="https://lewis.lc/"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg> Home</a><button class="channel" id="all"><span class="entry-chevron" aria-hidden="true"></span> All Entries</button><div class="section">Blog archive</div><div id="archive"></div></nav></aside><button class="overlay" aria-label="Close navigation"></button><main class="main"><header><button class="menu" aria-label="Open navigation">☰</button><h1 id="heading">All Entries</h1><span class="meta" id="total"></span><button id="theme" aria-label="Toggle colour theme"><span class="knob"></span><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg></button></header><div class="feed-tools"><label>Order <select id="order"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label><label>Year <select id="year-select"><option value="all">All years</option></select></label><label class="searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Search blog…" aria-label="Search all entries"></label></div><section id="feed" aria-label="Blog entries"></section></main></div>
-<!-- EDIT DIARY ENTRIES BELOW. Copy an article, give it a unique ID, and update its year/date/title/body. -->
+<!-- Posts are inserted automatically by build.py. -->
 <template id="entries">
 <article id="2026-12-12-testing-the-settings" data-year="2026" data-date="2026-12-12" data-time="11:46"><h2>Testing the settings</h2><div class="body"><p>I've updated my post editor thing. Just testing various bits and bobs.</p>
 <h2>This should be a heading.</h2>
@@ -284,24 +288,7 @@ const feed = $('#feed'), search = $('#search'), archive = $('#archive');
 const normalizeSearch = text => text.toLowerCase().replace(/[‘’]/g, "'" );
 const entries = [...$('#entries').content.querySelectorAll('article')].map((node,index)=>({node,index,id:node.id,year:node.dataset.year,date:node.dataset.date,time:node.dataset.time,title:node.querySelector('h2').textContent,text:normalizeSearch(node.textContent)}));
 
-const archivalRecords = [];
-// Merge title-only records with surviving articles, retaining archive sequence.
-for (const record of archivalRecords) {
- const existing = entries.find(p => p.id === record.id);
- if (existing) { existing.archiveSeq = record.seq; existing.title = record.title; existing.node.querySelector('h2').textContent = record.title; existing.text = normalizeSearch(existing.node.textContent); continue; }
- record.id = `archive-${record.year}-${record.seq}`;
- record.titleOnly = true;
- const node = document.createElement('article');
- node.id = record.id;
- node.dataset.year = record.year;
- node.dataset.date = record.date;
- node.dataset.time = record.time || '';
- const heading = document.createElement('h2');
- heading.textContent = record.title;
- node.append(heading);
- entries.push({...record, node, index: entries.length, archiveSeq: record.seq, title: heading.textContent, text: normalizeSearch(record.title)});
-}
-entries.sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')||(b.archiveSeq ?? b.index)-(a.archiveSeq ?? a.index));
+entries.sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||'')||b.index-a.index);
 function formatTime(time){const [h,m]=time.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')}${h<12?'am':'pm'}`;}
 const pageSize = 10;
 let order='newest', page=1, selected='all', activeId='';
@@ -311,14 +298,13 @@ for(const year of [...new Set(entries.map(p=>p.year))]){
  const option=make('option','',year);option.value=year;$('#year-select').append(option);const group=make('details');group.dataset.year=year;group.open=false;
  const summary=make('summary','year',year);const filter=make('button','year-filter','View');filter.type='button';filter.dataset.group=year;filter.setAttribute('aria-label','View entries from '+year);filter.onclick=e=>{e.preventDefault();e.stopPropagation();choose(year)};summary.append(filter,make('span','count',entries.filter(p=>p.year===year).length));group.append(summary);
  const list=make('div','entry-list');
- const records=archivalRecords.filter(p=>p.year===year).reverse();
- for(const p of records.length?records:entries.filter(p=>p.year===year)){
- const a=make('a',p.titleOnly?'channel missing':'channel');a.title=p.title;const chevron=make('span','entry-chevron');chevron.setAttribute('aria-hidden','true');a.append(chevron,make('span','entry-title',records.length?p.title:p.title));
+ for(const p of entries.filter(p=>p.year===year)){
+ const a=make('a','channel');a.title=p.title;const chevron=make('span','entry-chevron');chevron.setAttribute('aria-hidden','true');a.append(chevron,make('span','entry-title',p.title));
  if(p.id){a.href='#'+p.id;a.dataset.entry=p.id;a.onclick=e=>{e.preventDefault();history.pushState(null,'',a.hash);jump()}}list.append(a)}group.append(list);archive.append(group);
 }
 function choose(year){selected=year;activeId='';page=1;search.value='';history.replaceState(null,'',location.pathname+location.search);render();document.body.classList.remove('open')}
 function highlight(q){for(const root of feed.querySelectorAll('h2,.body')){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);for(const n of nodes){const t=n.nodeValue,l=normalizeSearch(t);let i=0,j=l.indexOf(q);if(j<0)continue;const f=document.createDocumentFragment();while(j>=0){f.append(t.slice(i,j),make('mark','',t.slice(j,j+q.length)));i=j+q.length;j=l.indexOf(q,i)}f.append(t.slice(i));n.replaceWith(f)}}}
-function render(){cancelPageTransition();const q=normalizeSearch(search.value.trim()),list=q?groupList().filter(p=>p.text.includes(q)):groupList(),pages=Math.max(1,Math.ceil(list.length/pageSize));page=Math.max(1,Math.min(page,pages));const start=(page-1)*pageSize;$('#heading').textContent=q?'search results':(selected==='all'?'All Entries':selected);$('#total').textContent=list.length+' '+(list.length===1?'entry':'entries');$('#all').classList.toggle('active',!q&&selected==='all');archive.querySelectorAll('[data-entry],[data-group]').forEach(el=>el.classList.toggle('active',!q&&(activeId?el.dataset.entry===activeId:el.dataset.group===selected)));$('#year-select').value=selected;feed.replaceChildren();let prevYear='';for(const p of list.slice(start,start+pageSize)){if(selected==='all'&&!q&&prevYear&&p.year!==prevYear){const banner=make('div','year-banner');banner.append(make('h2','',p.year),make('p','',list.filter(x=>x.year===p.year).length+' '+(q?'matching entries':'entries')));feed.append(banner);}else if(prevYear){const divider=make('div','entry-divider');divider.setAttribute('aria-hidden','true');feed.append(divider);}prevYear=p.year;const post=p.node.cloneNode(true);post.className=p.titleOnly?'post title-only':'post';const content=make('div');const by=make('div','byline');by.append(make('span','time',new Date(p.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+(p.time?' · '+formatTime(p.time):'')));const heading=post.querySelector('h2');heading.replaceChildren(make('span','title-text',p.title));content.append(by,...post.childNodes);if(p.titleOnly)content.append(make('p','entry-missing','entry missing'));const avatar=make('img','avatar');avatar.src='https://lewis.lc/images/user.png';avatar.alt='';post.append(avatar,content);feed.append(post)}if(!list.length)feed.append(make('div','empty','No matching entries.'));if(q)highlight(q);
+function render(){cancelPageTransition();const q=normalizeSearch(search.value.trim()),list=q?groupList().filter(p=>p.text.includes(q)):groupList(),pages=Math.max(1,Math.ceil(list.length/pageSize));page=Math.max(1,Math.min(page,pages));const start=(page-1)*pageSize;$('#heading').textContent=q?'search results':(selected==='all'?'All Entries':selected);$('#total').textContent=list.length+' '+(list.length===1?'entry':'entries');$('#all').classList.toggle('active',!q&&selected==='all');archive.querySelectorAll('[data-entry],[data-group]').forEach(el=>el.classList.toggle('active',!q&&(activeId?el.dataset.entry===activeId:el.dataset.group===selected)));$('#year-select').value=selected;feed.replaceChildren();let prevYear='';for(const p of list.slice(start,start+pageSize)){if(selected==='all'&&!q&&prevYear&&p.year!==prevYear){const banner=make('div','year-banner');banner.append(make('h2','',p.year),make('p','',list.filter(x=>x.year===p.year).length+' '+(q?'matching entries':'entries')));feed.append(banner);}else if(prevYear){const divider=make('div','entry-divider');divider.setAttribute('aria-hidden','true');feed.append(divider);}prevYear=p.year;const post=p.node.cloneNode(true);post.className='post';const content=make('div');const by=make('div','byline');by.append(make('span','time',new Date(p.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+(p.time?' · '+formatTime(p.time):'')));const heading=post.querySelector('h2');heading.classList.add('entry-heading');heading.replaceChildren(make('span','title-text',p.title));content.append(by,...post.childNodes);const avatar=make('img','avatar');avatar.src='https://lewis.lc/images/user.png';avatar.alt='';post.append(avatar,content);feed.append(post)}if(!list.length)feed.append(make('div','empty','No matching entries.'));if(q)highlight(q);
  const nav=make('nav','pagination');nav.setAttribute('aria-label','Entry pages');function button(text,target,number=false){const b=make('button',number?'number':'',text);b.disabled=target<1||target>pages;if(number&&target===page)b.setAttribute('aria-current','page');b.onclick=()=>changePage(target);nav.append(b)}button('‹ Newer',page-1);let last=0;for(let i=1;i<=pages;i++){if(pages>9&&i!==1&&i!==pages&&Math.abs(i-page)>2)continue;if(last&&i-last>1)nav.append(make('span','ellipsis','…'));button(i,i,true);last=i}button('Older ›',page+1);feed.append(nav,make('p','page-info',`${list.length?start+1:0}–${Math.min(start+pageSize,list.length)} of ${list.length} entries`));feed.scrollTo({top:0,behavior:'instant'});
 }
 let pageTransition;
