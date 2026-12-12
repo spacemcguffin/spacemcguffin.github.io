@@ -1,12 +1,16 @@
 name: Build blog
 on:
   push:
+    branches: [main]
     paths:
       - 'blog/posts/**'
       - 'blog/build.py'
       - 'blog/template.html'
       - '.github/workflows/build-blog.yml'
   workflow_dispatch:
+concurrency:
+  group: blog-build-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -14,14 +18,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.BLOG_PUBLISH_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install local editor libraries if missing
+        run: |
+          if [ ! -f admin/vendor/turndown.js ] || [ ! -f admin/vendor/marked.umd.js ] || [ ! -f admin/vendor/purify.min.js ]; then
+            npm install --prefix "$RUNNER_TEMP/blog-editor" --ignore-scripts --no-save turndown marked dompurify
+            mkdir -p admin/vendor
+            cp "$RUNNER_TEMP/blog-editor/node_modules/turndown/dist/turndown.js" admin/vendor/
+            cp "$RUNNER_TEMP/blog-editor/node_modules/marked/lib/marked.umd.js" admin/vendor/
+            cp "$RUNNER_TEMP/blog-editor/node_modules/dompurify/dist/purify.min.js" admin/vendor/
+          fi
       - run: pip install markdown bleach
       - run: python blog/build.py
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add blog/index.html
+          git add blog/index.html admin/vendor
           git diff --cached --quiet || git commit -m 'Rebuild blog'
           git push
