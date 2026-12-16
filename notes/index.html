@@ -193,6 +193,17 @@
         @media (prefers-reduced-motion: reduce) {
             .home-link, .home-link::before { transition: none; }
         }
+
+        /* Pagination */
+        .note[hidden], .pagination[hidden] { display: none; }
+        .pagination { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+        .pagination button { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); font: 500 12px Inter, sans-serif; cursor: pointer; transition: color .2s, border-color .2s; }
+        .pagination button:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+        .pagination button[aria-current="page"] { background: var(--sunset); color: #352632; border-color: transparent; }
+        .pagination button:disabled { opacity: .3; cursor: default; }
+        .pagination button:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+        .pagination svg { width: 15px; height: 15px; }
+        .note.page-first { border-top: 0; padding-top: 0; }
     </style>
 </head>
 <body>
@@ -245,6 +256,7 @@
 
             
         </section>
+        <nav class="pagination" aria-label="Notes pagination" hidden></nav>
 
 
         
@@ -252,5 +264,49 @@
             <a class="home-link" href="/">back home</a>
         </footer>
     </main>
+<script>
+    (() => {
+        const notes = [...document.querySelectorAll('.feed > .note')];
+        const nav = document.querySelector('.pagination');
+        const perPage = 8;
+        const total = Math.ceil(notes.length / perPage);
+        if (total <= 1) return;
+        let page = 1;
+        const arrow = direction => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${direction === -1 ? 'm15 6-6 6 6 6' : 'm9 6 6 6-6 6'}"/></svg>`;
+        function render(next, scroll = false) {
+            page = Math.max(1, Math.min(total, next));
+            const start = (page - 1) * perPage;
+            notes.forEach((note, i) => {
+                note.hidden = i < start || i >= start + perPage;
+                note.classList.toggle('page-first', i === start);
+            });
+            nav.replaceChildren();
+            function button(label, target, direction = 0) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', label);
+                if (direction) {
+                    b.innerHTML = arrow(direction);
+                    b.disabled = target < 1 || target > total;
+                } else {
+                    b.textContent = target;
+                    if (target === page) b.setAttribute('aria-current', 'page');
+                }
+                b.addEventListener('click', () => {
+                    if (target === page) return;
+                    render(target, true);
+                    nav.querySelector('[aria-current="page"]').focus({preventScroll: true});
+                });
+                nav.append(b);
+            }
+            button('Previous page', page - 1, -1);
+            for (let i = 1; i <= total; i++) button(`Page ${i}`, i);
+            button('Next page', page + 1, 1);
+            nav.hidden = false;
+            if (scroll) window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+        }
+        render(1);
+    })();
+</script>
 </body>
 </html>
