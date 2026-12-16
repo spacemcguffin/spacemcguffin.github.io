@@ -194,6 +194,10 @@
             .home-link, .home-link::before { transition: none; }
         }
 
+        /* Note numbering */
+        .note-date { display: flex !important; align-items: baseline; gap: 9px; }
+        .note-number { font-size: 10px; opacity: .65; letter-spacing: .03em; }
+
         /* Pagination */
         .note[hidden], .pagination[hidden] { display: none; }
         .pagination { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
@@ -268,7 +272,13 @@
     (() => {
         const notes = [...document.querySelectorAll('.feed > .note')];
         const nav = document.querySelector('.pagination');
-        const perPage = 8;
+        const perPage = 5;
+        notes.forEach((note, i) => {
+            const number = document.createElement('span');
+            number.className = 'note-number';
+            number.textContent = `#${notes.length - i}`;
+            note.querySelector('.note-date').append(number);
+        });
         const total = Math.ceil(notes.length / perPage);
         if (total <= 1) return;
         let page = 1;
