@@ -283,7 +283,7 @@
         notes.forEach((note, i) => {
             const number = document.createElement('span');
             number.className = 'note-number';
-            number.textContent = `#${notes.length - i}`;
+            number.textContent = `•${notes.length - i}`;
             note.querySelector('.note-date').append(number);
         });
         const total = Math.ceil(notes.length / perPage);
